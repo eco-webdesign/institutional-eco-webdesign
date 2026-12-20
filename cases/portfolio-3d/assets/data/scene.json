@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "shots": [
+    { "at": 0, "dolly": 1, "lift": 0, "truck": -0.24, "layout": 1, "elevation": 0.166 },
+    { "at": 0.52, "dolly": 0.74, "lift": 0.16, "truck": 0.13, "layout": 0.16, "elevation": 0.165 },
+    { "at": 1, "dolly": 0.41, "lift": 0.48, "truck": 0, "layout": 0, "elevation": 0.1 }
+  ]
+}

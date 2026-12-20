@@ -27,6 +27,16 @@ Use sempre uma tag de release (`@vX.Y.Z`), não `@main`, para cache estável.
 Ver `cases/poytara/notebook/ATTRIBUTION.md` e `cases/poytara/notebook/LICENSE-MIT-repalash.txt`.
 
 
+## Portfólio 3D (Poytara e Maria Brasileira)
+
+Pacote em `cases/portfolio-3d/`. Base jsDelivr (tag fixa):
+
+```
+https://cdn.jsdelivr.net/gh/eco-webdesign/institutional-eco-webdesign@v0.8.0/cases/portfolio-3d/
+```
+
+As páginas Interago carregam `runtime/css/portfolio.css`, o importmap de Three.js e `runtime/js/boot.js` a partir dessa base. Rotas públicas: `/vitrine-de-projetos/poytara` e `/vitrine-de-projetos/maria-brasileira`.
+
 ## Interago module
 
 `cases/poytara/notebook/scene.mjs` — ES module for the Poytara notebook opening (Three.js). Loads GLB/poses from this same tag via jsDelivr. Include with:

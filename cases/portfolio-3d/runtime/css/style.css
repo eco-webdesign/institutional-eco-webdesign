@@ -1,0 +1,249 @@
+@font-face {
+  font-family: "Reddit Sans";
+  src: url("../../assets/fonts/RedditSans-Variable-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+:root {
+  --hero-fade: 1;
+  --paper: #f6fcfd;
+  --ink: #040e16;
+  --accent: #85f8e0;
+  --edge: clamp(24px, 5.3vw, 104px);
+  --line: rgb(196 239 251 / .22);
+  color-scheme: dark;
+  font-family: "Reddit Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+[data-project="maria-brasileira"] .is-rock-scene .site-brand [data-client-logo],
+.eco-preview .is-rock-scene .site-brand [data-client-logo] { filter:none; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--paper); }
+button, a { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; opacity: .36; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+button:hover:not(:disabled), a:hover { color: var(--accent); }
+html:has(dialog[open]), html.eco-changing { overflow: hidden; }
+.hero-canvas, .smoke-cover, .preloader { position: fixed; inset: 0; width: 100%; height: 100%; }
+.hero-canvas { z-index: 0; overflow: hidden; background: var(--ink); pointer-events: none; }
+.eco-reading .hero-canvas { visibility: hidden; }
+.hero-canvas canvas { width: 100%; height: 100%; display: block; }
+.hero-canvas::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #010b18a8, transparent 58%),
+    linear-gradient(0deg, #010b16ec, transparent 32%, transparent 78%, #02071b66);
+}
+.eco-static .hero-canvas { background: linear-gradient(#072133,#091d2b); }
+.eco-static .hero-canvas::before {
+  content: ""; position: absolute; inset: 25% 9% 27% 47%;
+  background: var(--still) center/cover; box-shadow: 0 30px 95px #00111d;
+}
+.eco-static .hero-canvas canvas, .eco-static .eco-pause { display: none; }
+.eco-screen-source { position: fixed; width: 2px; height: 2px; top: 0; left: 0; opacity: .001; pointer-events: none; }
+.smoke-cover { z-index: 80; opacity: 0; pointer-events: none; }
+.preloader {
+  z-index: 90; display: grid; place-content: center; justify-items: center;
+  background: radial-gradient(ellipse at bottom,#113648,#030912 74%); transition: opacity .5s, visibility .5s;
+}
+.preloader p { color: #c3dee4; font-size: 14px; }
+.preloader p + p { font-size: clamp(46px,7vw,88px); font-weight: 300; letter-spacing: -.06em; margin: 12px; }
+.preloader__track { width: min(275px,75vw); height: 2px; background: var(--line); }
+.preloader__fill { width: 0; height: 100%; background: var(--accent); box-shadow: 0 0 14px var(--accent); transition: width .15s; }
+.preloader.is-done { visibility: hidden; opacity: 0; pointer-events: none; }
+.site-brand, .eco-actions { position: absolute; top: clamp(22px,5vh,52px); display: flex; align-items: center; z-index: 6; gap: 17px; height: 42px; opacity: var(--hero-fade); }
+.site-brand { left: var(--edge); perspective: 450px; }
+.site-brand img { display: block; width: auto; height: 42px; }
+.site-brand [data-client-logo] { height: 29px; max-width: 110px; object-fit: contain; filter: brightness(0) invert(1); }
+.site-brand__amp { font-size: 18px; opacity: .56; }
+.eco-actions { right: var(--edge); gap: clamp(18px,2.7vw,44px); font-size: 14px; }
+.eco-next { display: flex; gap: 12px; align-items: center; }
+.eco-next b { font-size: 22px; font-weight: 400; color: var(--accent); }
+.eco-audio { display: flex; justify-content: center; align-items: center; gap: 3px; width: 36px; height: 38px; }
+.eco-audio i { width: 2px; height: 6px; background: currentColor; border-radius: 1px; }
+.eco-audio i:nth-child(even) { height: 13px; animation-delay: -.35s !important; }
+.eco-audio i:nth-child(3) { height: 19px; animation-delay: -.5s !important; }
+.eco-audio[aria-pressed="true"] i { color: var(--accent); animation: wave .54s ease-in-out infinite alternate; }
+@keyframes wave { to { transform: scaleY(.3); } }
+.hero { position: relative; height: 100svh; z-index: 2; opacity: var(--hero-fade); outline: none; }
+.hero-spacer { height: 86svh; }
+.eco-copy { position: absolute; left: var(--edge); top: 45%; transform: translateY(-50%); }
+.eco-kicker, .case-label, .eco-switch small {
+  margin: 0 0 1.35rem; text-transform: uppercase; font-size: 11px; font-weight: 600;
+  letter-spacing: .19em; color: var(--accent); white-space: pre;
+}
+.eco-kicker::before { content: ""; display: inline-block; vertical-align: middle; height: 1px; width: 38px; margin-right: 16px; background: currentColor; }
+.eco-title { margin: 0; font-size: min(9.6vw,18vh); font-weight: 450; letter-spacing: -.059em; line-height: .98; }
+.eco-title::after { margin-left: .035em; content: "."; color: var(--accent); }
+[data-project="maria-brasileira"] .eco-title { width: 39vw; font-size: min(8.3vw,15vh); line-height: .93; }
+.hero__words {
+  display: flex; justify-content: space-between; align-items: baseline; list-style: none;
+  position: absolute; left: var(--edge); right: var(--edge); bottom: 14vh;
+  margin: 0; padding: 0 0 clamp(18px,3.4vh,42px); border-bottom: 1px solid var(--line);
+  color: #e1ebf1; font-size: clamp(13px,1.16vw,19px); letter-spacing: -.01em;
+}
+.hero__word { display: flex; align-items: center; }
+.hero__word:not(:first-child)::before { content: ""; display: block; margin-right: clamp(12px,3.4vw,68px); width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.hero__scroll, .eco-pause { position: absolute; bottom: max(3.5svh,18px); display: flex; align-items: center; height: 43px; }
+.hero__scroll { left: var(--edge); gap: 14px; font-size: 14px; font-weight: 500; }
+.hero__scroll span, .eco-round, .carousel__buttons button {
+  display: grid; place-items: center; width: 43px; height: 43px; border-radius: 50%; border: 1px solid #daeef255;
+}
+.hero__scroll span { font-size: 22px; background: conic-gradient(#8ef6ed45 var(--arc),transparent 0); }
+.eco-pause { right: var(--edge); font-size: 13px; }
+.eco-round:hover, .eco-switch:hover, .carousel__card:hover { background: radial-gradient(circle 80px at var(--px) var(--py),#92eff826,transparent); }
+.eco-stats { position: fixed; bottom: 0; right: 0; background: #000; font: 12px monospace; z-index: 100; }
+.eco-credits, .lightbox { background: #0b202c; color: var(--paper); border: 1px solid var(--line); padding: 34px; width: min(90vw,500px); line-height: 1.55; }
+.eco-credits h2 { margin-top: 0; font-size: 34px; letter-spacing: -.04em; }
+.eco-credits button { color: var(--accent); padding: 8px 0; }
+dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
+.project-return { position: relative; height: 115svh; display: flex; align-items: center; padding: 0 var(--edge); }
+.eco-switch { text-align: left; max-width: 40%; font-size: clamp(38px,6vw,104px); letter-spacing: -.055em; line-height: .99; opacity: var(--return-opacity,0); }
+.eco-switch small { display: block; }
+.eco-switch strong { font-weight: 450; }
+.credits { position: relative; z-index: 3; display: flex; justify-content: space-between; padding: 32px var(--edge); background: #030e16; color: #abc0cb; font-size: 12px; line-height: 1.6; gap: 24px; }
+.credits p { margin: 0; max-width: 62ch; }
+@media(max-width:760px),(max-aspect-ratio: 1.04) {
+  .site-brand { gap: 10px; }
+  .site-brand img { height: 30px; }
+  .site-brand [data-client-logo] { height: 21px; max-width: 75px; }
+  .eco-actions { gap: 12px; font-size: 12px; }
+  .eco-actions .open-credits { display: none; }
+  .eco-copy { top: 15%; transform: none; }
+  .eco-kicker { font-size: 9px; margin-bottom: 12px; }
+  .eco-title, [data-project="maria-brasileira"] .eco-title { width: auto; font-size: min(16vw,10vh); }
+  [data-project="maria-brasileira"] .eco-title { font-size: min(11vw,8vh); }
+  .hero-canvas::after { background: linear-gradient(0deg,#020d19f5,transparent 39%,transparent 64%,#00071b88); }
+  .hero__words { display: grid; grid-template-columns: .95fr 1.05fr; align-items: start; gap: 10px 16px; bottom: 11svh; font-size: clamp(12px,2.9vw,16px); padding-bottom: 2vh; }
+  .hero__word:not(:first-child)::before { display:none; }
+  .hero__scroll, .eco-pause { bottom: 2svh; font-size: 13px; }
+  .credits { flex-direction: column; }
+  .eco-static .hero-canvas::before { inset: 35% 9% 33%; }
+  .eco-switch { align-self: end; max-width: 100%; padding-bottom: 10vh; }
+}
+@media(max-width:390px) {
+  .eco-next span { max-width: 62px; }
+  .eco-next { gap: 4px; }
+  .eco-actions { gap: 6px; }
+}
+@media(max-height:540px) {
+  .site-brand, .eco-actions { top: 10px; }
+  .hero__words { display: none; }
+  .eco-copy { top: 36%; }
+  .hero__scroll, .eco-pause { bottom: 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-spacer { height: 20svh; }
+  .eco-pause { display: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media(max-width:350px) {
+  .site-brand { gap: 7px; }
+  .site-brand img { height: 25px; }
+  .site-brand [data-client-logo] { height: 18px; }
+  .eco-actions { gap: 3px; }
+  .hero__words { font-size: 11px; }
+}
+@media(max-height:540px) and (min-aspect-ratio:1.2) {
+  .eco-copy { top: 47%; transform: translateY(-50%); }
+}
+@media(min-aspect-ratio:1.2) and (max-width:760px) {
+  .eco-title { font-size: 9vw; }
+  [data-project="maria-brasileira"] .eco-title { width: 36vw; font-size: 7.6vw; }
+}
+
+/* Cena de abertura da Poytara */
+.hero__scroll .eco-descent, .eco-pointer { display:none; }
+.is-rock-scene .hero-canvas::after { display:none; }
+.is-rock-scene .hero-spacer { height:300svh; margin-bottom:-156svh; pointer-events:none; }
+.is-rock-scene .site-brand {
+  position:fixed; top:5vh; left:50%; height:32px; gap:10.5px;
+  transform:translate(-50%,calc(-14px * (1 - var(--hero-fade)))); pointer-events:none;
+}
+.is-rock-scene .site-brand img { height:28px; opacity:.95; }
+.is-rock-scene .site-brand [data-client-logo] { height:32px; max-width:none; opacity:1; }
+.is-rock-scene .site-brand__amp { opacity:.72; font-size:20px; }
+.is-rock-scene .eco-copy { width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.is-rock-scene .eco-actions:not(:focus-within), .is-rock-scene .eco-pause:not(:focus-visible) {
+  opacity:0; pointer-events:none;
+}
+.is-rock-scene .hero__words {
+  inset:auto 120px 15px; display:flex; gap:0; padding:0 0 25svh; font:500 15px/1.2 "Reddit Sans",sans-serif;
+  color:rgb(255 255 255 / .3); letter-spacing:normal; text-transform:uppercase;
+  border:0; translate:0 calc(-14px * (1 - var(--hero-fade)));
+}
+.is-rock-scene .hero__word { display:block; }
+.is-rock-scene .hero__word::before { display:none; }
+.is-rock-scene .hero__scroll {
+  position:fixed; inset:auto auto 0 50%; transform:translateX(-50%); height:auto;
+  font-size:0; gap:0; color:white;
+}
+.is-rock-scene .hero__scroll > span:first-child { display:none; }
+.is-rock-scene .hero__scroll .eco-descent {
+  display:flex; flex-direction:column; align-items:center; gap:10px; border:0; border-radius:0;
+  color:rgb(255 255 255 / .45); background:none; font:400 14px/1 "Reddit Sans",sans-serif;
+  width:auto; height:auto; white-space:nowrap; letter-spacing:.14px;
+}
+.eco-descent svg { width:20px; height:52px; color:rgb(255 255 255 / .72); }
+.is-rock-scene .hero__scroll[tabindex="-1"] { pointer-events:none; }
+[data-project] .preloader { background:#0b0b0b; gap:8px; transition:opacity .45s ease-out,visibility .45s; }
+[data-project] .preloader p { font-weight:500; font-size:15px; text-align:center; text-transform:uppercase; color:#ffffff8c; margin:0 16px; }
+[data-project] .preloader p+p { color:white; font-size:clamp(36px,8vw,50px); line-height:1.2; font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+[data-project] .preloader__track { width:min(320px,60vw); height:3px; margin-top:14px; }
+[data-project] .preloader__fill { position:relative; background:linear-gradient(to right,#0071e3,#174ea6); box-shadow:0 0 13px #0071e3; }
+[data-project] .preloader__fill:after { content:""; position:absolute; right:-3px; top:-2px; width:7px; height:7px; border-radius:50%; background:white; box-shadow:0 0 9px 3px #689be9; }
+@media (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .is-rock-scene .eco-pointer:not([hidden]) {
+    display:block; position:fixed; top:-7px; left:-7px; z-index:70; width:14px; height:14px;
+    background:white; border-radius:50%; pointer-events:none; transition:scale .3s;
+  }
+  .is-rock-scene .eco-pointer.link { outline:4px solid #ffffff50; }
+  .is-rock-scene:has(dialog[open]) .eco-pointer { display:none; }
+  .is-rock-scene:has(.eco-pointer:not([hidden])):not(:has(dialog[open])) :is(main,main *, .eco-actions button) { cursor:none; }
+}
+@media(max-width:767px) {
+  .is-rock-scene .site-brand { height:25px; gap:7.15px; }
+  .is-rock-scene .site-brand img { height:22px; }
+  .is-rock-scene .site-brand [data-client-logo] { height:25px; }
+  .is-rock-scene .site-brand__amp { font-size:16px; }
+  .is-rock-scene .hero__words { inset-inline:15px; padding-bottom:20svh; }
+  .is-rock-scene .hero__word:first-child { display:none; }
+  .is-rock-scene .hero__scroll .eco-descent { font-size:13px; gap:8px; }
+  .eco-descent svg { height:36px; }
+}
+@media (pointer:coarse) and (orientation:landscape) {
+  .is-rock-scene .hero__words { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .is-rock-scene .hero-spacer { height:50svh; margin-bottom:0; }
+}
+
+.hero__scroll b { font-weight:inherit; }
+.is-rock-scene .hero__scroll b { display:none; }
+
+
+/* A seção em fluxo reserva o percurso. A marca e o indicador continuam
+   na janela enquanto a cena seguinte aparece atrás da ficha. */
+.is-rock-scene { overflow-anchor:none; }
+.is-rock-scene .project-return:not([data-next=""]) { height:150svh; }
+.is-rock-scene:has(.project-return[data-next]:not([data-next=""])) > .credits {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); padding:0; bottom:0;
+}
+.eco-preview .is-rock-scene .hero__words { position:fixed; }
+@media (prefers-reduced-motion:no-preference) {
+  .is-rock-scene .project-return:not([data-next=""]) .eco-switch:not(:focus-visible) {
+    width:1px; height:1px; position:absolute; overflow:hidden; clip-path:inset(50%);
+  }
+}
+.eco-switch:focus-visible { opacity:1; }
+.eco-preview .hero__scroll { pointer-events:none; }
+.eco-preview .eco-actions:focus-within { position:fixed; opacity:1; }
+.eco-changing .eco-pointer { visibility:hidden; }
+.eco-changing :is(.site-brand,.hero,.case,.project-return,.credits) {
+  opacity:var(--route-visibility,1);
+}
+.is-rock-scene:has(.eco-pointer:not([hidden])):not(:has(dialog[open])) { cursor:none; }
+@media(prefers-reduced-motion:reduce) {
+  .is-rock-scene .project-return { height:72svh; }
+}

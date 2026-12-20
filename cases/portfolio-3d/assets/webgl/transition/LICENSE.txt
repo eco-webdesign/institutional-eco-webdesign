@@ -1,0 +1,16 @@
+Texturas da transição — Eco Webdesign
+======================================
+
+eco-datatexture.png, eco-perlin.png, eco-dot.png, eco-blue-noise.png
+
+Criadas pela Eco Webdesign em 22/11/2026, 100% de forma procedural, pelo script
+tools/gen-transition-textures.py deste projeto (Python + numpy, seed fixa 4242).
+Nenhuma imagem de terceiros foi usada como base.
+
+- eco-blue-noise.png: blue noise gerado pelo nosso script com o algoritmo público
+  "void-and-cluster" (Robert Ulichney, 1993). Só o método é de terceiros; a imagem é nossa.
+- As distribuições de tons foram ajustadas por números (média e desvio) para funcionar
+  com os mesmos parâmetros da lógica de transição estudada.
+
+Uso: livre dentro dos projetos da Eco Webdesign, inclusive publicados.
+Para regenerar ou ajustar: python3 tools/gen-transition-textures.py

@@ -1,0 +1,82 @@
+NOTEBOOK — ORIGEM E LICENÇA DOS ARQUIVOS DESTA PASTA (Eco, estudo)
+
+================================================================================
+macbook-pro-13-2020-timblewee.glb + macbook-timblewee.glb + studio_ibl.png
+  (NOTEBOOK.model = "macbookTimblewee", padrão desde 2026-12-06)
+================================================================================
+Modelo 3D: "MacBook Pro 13 inch 2020" by timblewee (Sketchfab)
+  Página: https://sketchfab.com/3d-models/macbook-pro-13-inch-2020-efab224280fd4c3993c808107f7c0b38
+  Autor: https://sketchfab.com/timblewee
+  Licença: CC BY 4.0
+    https://creativecommons.org/licenses/by/4.0/
+  Arquivo fonte (inalterado): macbook-pro-13-2020-timblewee.glb (~5,2 MB)
+    Multi-material Space Grey · Touch Bar · animação 3 canais (Bevels_2 + Circle)
+    Sem Draco (compatível com nosso glb.js)
+
+Modificações Eco (2026-12-06, gltf-transform 4 + sharp, offline — sem compra):
+  - TRS do corpo alinhado ao Codrops/Tympanus (UNIT 0,2747 — export Sketchfab cru perdia scale)
+  - hierarquia tevy: base / lid (pivô = Bevels_2) / lid_shell* / screen
+  - pivô/eixo da dobradiça extraídos da animação (rotation X em Bevels_2);
+    runtime NÃO dá play na animação embutida — scroll/intro usam nosso ângulo
+  - remoção do emblema Apple (Space_Grey.001 + Cube_9); Touch Bar mantido
+  - wallpaper Material.002 removido; vídeo poytara-scroll no quad "screen" preso à tampa
+  - multi-material PBR preservado (Space_Grey, Black_Plastic, Keys, Touch Bar…)
+  - largura normalizada 0,355 m; texturas ≤1024
+Arquivo gerado: macbook-timblewee.glb
+  ~3,3 MB · multi-material · sem logo Apple · sem animação embutida
+
+HDRI de estúdio (IBL / crédito):
+  "Studio Small 03" — Poly Haven · CC0 1.0
+  https://polyhaven.com/a/studio_small_03
+  studio_small_03_1k.hdr — HDR 1k original (dl.polyhaven.org)
+  studio_ibl.png — equirect 1024×512 derivado com ffmpeg (format=rgb24) para sample em notebook.fs.glsl
+  Uso comercial livre; crédito opcional (Poly Haven).
+
+Marca: não afiliado à Apple Inc. "MacBook" / "Apple" são marcas da Apple; uso nominativo.
+  Emblema removido das malhas da tampa.
+
+================================================================================
+macbook.glb + macbook_normal.png + macbook_orm.png   (NOTEBOOK.model = "macbook" — fallback)
+================================================================================
+Modelo: "Laptop" de tevy.dev (versão v1, LOD0, 22.122 triângulos) — laptop de alumínio prata de 14", 31 × 22 cm,
+  16 mm fechado, no estilo MacBook Pro. SEM logo ou marca (a tampa é lisa; o teclado não tem o símbolo ⌘ da Apple).
+Página: https://tevy.dev/models/laptop   (autor/publicador: tevy.dev)
+Arquivo original: https://tevy.dev/models/laptop/v1/lod0.glb
+  (sha256 do original: 6fa81683f2c21d0956d186a45c5b8a038bd26e94fd8a2aaa7194e10bf1ecfe29)
+Licença: CC0 1.0 (domínio público) — https://creativecommons.org/publicdomain/zero/1.0/
+Convertido por nós (2026-11-21): gltf-transform dequantize + KTX2→PNG 2048.
+Bordas finas / notch: perfil NOTEBOOK.models.macbook no código (não no arquivo).
+
+================================================================================
+laptop.glb + laptop_normal.png + laptop_orm.png   (NOTEBOOK.model = "laptop")
+================================================================================
+Modelo: "Laptop" de tevy.dev (versão v1, LOD1, 9.514 triângulos)
+Página: https://tevy.dev/models/laptop
+Arquivo original: https://tevy.dev/models/laptop/v1/lod1.glb
+  (sha256 do original: b60961dd3b698cfe4004539bf86b2d2aeb07b90444705f5d57756163157faa07)
+Licença: CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Convertido por nós (2026-11-20): dequantize meshopt; cor KTX2→PNG; normal/ORM extraídos.
+
+Peças (tevy): base, lid (tampa) com lid_shell + screen (vídeo).
+
+================================================================================
+macbook-pro.glb   (NOTEBOOK.model = "macbookPro" — FORA DO PADRÃO, enabled:false)
+================================================================================
+Modelo: "macbook pro M3 16 inch 2024" by jackbaeten (Sketchfab CC BY 4.0) + rig
+  npm "rigged-macbook-3d" @0.2.0 (William Laverty, MIT no código).
+Página: https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4
+Arquivo permanece no disco; perfil com enabled:false (não é padrão).
+
+================================================================================
+macbook-andrey.glb + apple-macbook-pro-sketchfab.glb
+  (NOTEBOOK.model = "macbookAndrey" — FORA DO PADRÃO, enabled:false)
+================================================================================
+Modelo: "Apple Macbook Pro" by AndreyUEDev (Sketchfab Free Standard).
+  Francisco desistiu como padrão (2026-12-06); mantido só como fallback explícito no console.
+Página: https://sketchfab.com/3d-models/apple-macbook-pro-eddf60ccdaba497c9e256e64bd0946d9
+
+================================================================================
+screen-placeholder.mp4
+================================================================================
+Vídeo provisório gerado por nós com ffmpeg. Backup.
+Vídeo ativo: assets/screen/poytara-scroll.mp4 (+ .webm) — ver assets/screen/LEIA-ME.md.

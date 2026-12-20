@@ -1,0 +1,5 @@
+GSAP 3.12.7 · GreenSock Animation Platform, CSSPlugin, Observer, ScrollTrigger
+Copyright (c) 2008-2025 GreenSock / Webflow. All rights reserved.
+Standard "No Charge" GSAP License — https://gsap.com/standard-license
+Source: https://registry.npmjs.org/gsap/-/gsap-3.12.7.tgz
+Unmodified ES modules for the Eco Webdesign portfolio. Keep original notices.
