@@ -67,11 +67,13 @@ dialog.lightbox { inset:0; border:none; width:100%; height:100%; max-width:none;
 .lightbox p { position:absolute; bottom:5vh; left:6vw; transform:translateY(50%); margin:0; display:flex; gap:24px; color:#fff9; font-size:14px; }
 .lightbox p span:first-child { color:#b1dada; font-variant-numeric:tabular-nums; }
 
-.specs-scroller { height:257svh; }
+.specs-scroller { height:257svh; margin-top:-22svh; pointer-events:none; }
+.specs-panels { pointer-events:auto; }
 .specs-stage { padding:8svh var(--margin) 10svh; justify-content:flex-start; }
 .specs-panels { padding:clamp(12px,1.45vw,26px); width:34vw; height:100%; background:rgba(2,13,18,.4); border-radius:8px; }
 .specs-panels h2 { margin-bottom:3.45svh; }
-.specs-panels > div { border:1px solid #b9ebf324; background:#0007; border-radius:5px; padding:2.4svh 1.45vw; opacity:var(--shown,1); transform:translateY(calc((1 - var(--shown,1))*12px)); }
+.specs-panels > * { opacity:var(--shown,1); transform:translateY(calc((1 - var(--shown,1))*16px)); }
+.specs-panels > div { border:1px solid #b9ebf324; background:#0007; border-radius:5px; padding:2.4svh 1.45vw; }
 .specs-panels > div + div { margin-top:2.15svh; }
 .specs-panels h3 { margin:0 0 1.45svh; font-size:clamp(15px,1.15vw,22px); line-height:1.2; font-weight:500; }
 .specs-panels p:not(.case-label), .specs-panels ul { margin:0; padding:0; display:flex; gap:11px; align-items:center; font-size:clamp(13px,1vw,18px); line-height:1.38; list-style:none; }
@@ -124,6 +126,7 @@ dialog.lightbox { inset:0; border:none; width:100%; height:100%; max-width:none;
 }
 @media(max-height:510px) {
   .specs-panels .case-label,.case-hint { display:none; }
+  .specs-scroller { margin-top:-10svh; }
   .specs-stage { padding-top:1svh; }
   .specs-panels { padding:6px 12px; }
   .specs-panels ul { flex-flow:row wrap; gap:1px 9px; }

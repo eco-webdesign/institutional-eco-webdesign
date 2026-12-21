@@ -2,12 +2,14 @@ import { WebGLRenderer, Texture, VideoTexture, Mesh, OrthographicCamera, Vector2
 import { material } from '../gl/material.js';
 import { screenPass } from '../gl/constants.js';
 import { quad } from '../engine/geometry.js';
+import { report } from '../lib/log.js';
 
 // Um único contexto para as mídias, inclusive quando duas entram na tela
 // juntas. Cada quadro só ocupa a área visível da janela.
-export function imageLayer(program, signal) {
+export function imageLayer(program, signal, compact = false) {
   const camera = new OrthographicCamera(-1,1,1,-1,0,2);
   const maps = new Map(), effects = {};
+  const failed = new WeakSet();
   let renderer, plane, disabled = false;
   function init() {
     renderer = new WebGLRenderer({ alpha:true, premultipliedAlpha:true, antialias:false });
@@ -47,10 +49,16 @@ export function imageLayer(program, signal) {
     if (disabled || !items.length) return clear();
     if (!renderer) init();
     const canvas = renderer.domElement;
-    const scale = Math.min(devicePixelRatio,2,Math.sqrt(3840000/(innerWidth*innerHeight)));
-    const w = Math.round(innerWidth*scale), h = Math.round(innerHeight*scale);
-    if (canvas.width!==w || canvas.height!==h) renderer.setSize(w,h,false);
     if (!canvas.isConnected) items[0].image.closest('[data-case]').append(canvas);
+    // innerWidth pode incluir a barra de rolagem. Usar a área CSS efetiva
+    // evita que a imagem salte de lado ao voltar para o elemento nativo.
+    const viewport = canvas.getBoundingClientRect();
+    const { width, height } = viewport;
+    if (!width || !height) return clear();
+    const scale = Math.min(devicePixelRatio,compact ? 1 : 2,
+      Math.sqrt((compact ? 900000 : 3840000)/(width*height)));
+    const w = Math.round(width*scale), h = Math.round(height*scale);
+    if (canvas.width!==w || canvas.height!==h) renderer.setSize(w,h,false);
     renderer.setScissorTest(false);
     renderer.clear();
     const seen = new Set();
@@ -59,13 +67,29 @@ export function imageLayer(program, signal) {
       const video = image instanceof HTMLVideoElement;
       const x = video ? image.videoWidth : image.naturalWidth;
       const y = video ? image.videoHeight : image.naturalHeight;
-      if (!x || !y || (video && image.readyState<2) || !rect.width || !rect.height) continue;
+      if (!x || !y || !rect.width || !rect.height || failed.has(image) ||
+          image.hasAttribute('data-native-only') || image.crossOrigin !== 'anonymous' ||
+          (video ? image.readyState < 2 || image.error : !image.complete)) continue;
       if (!maps.has(image)) {
         const texture = video ? new VideoTexture(image) : new Texture(image);
         texture.minFilter = LinearFilter;
         texture.generateMipmaps = false;
         texture.needsUpdate = true;
-        maps.set(image,texture);
+        // Testar o envio antes de esconder o elemento original. O Three captura
+        // alguns erros da API internamente. Isolar uma falha por mídia.
+        const gl = renderer.getContext();
+        try {
+          renderer.initTexture(texture);
+          if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw Error('Textura indisponível');
+          maps.set(image,texture);
+        } catch (error) {
+          texture.dispose();
+          if (!gl.isContextLost()) {
+            failed.add(image);
+            report('Textura do case',error);
+          }
+          continue;
+        }
       }
       seen.add(image);
       const ratio = x*rect.height/(y*rect.width);
@@ -77,10 +101,16 @@ export function imageLayer(program, signal) {
       u.uHover.value = hover;
       u.uClock.value = now*.001;
       u.uAspect.value = rect.width/rect.height;
-      u.uScreen.value.set(rect.x/innerWidth,rect.width/innerWidth);
+      u.uScreen.value.set((rect.x-viewport.x)/width,rect.width/width);
       u.uPointer.value.set(pointer.x,pointer.y);
-      const left = Math.round(rect.left*scale), bottom = h-Math.round(rect.bottom*scale);
-      renderer.setViewport(left,bottom,Math.round(rect.right*scale)-left,h-Math.round(rect.top*scale)-bottom);
+      // A faixa precisa de espaço acima e abaixo para ambas as bordas
+      // acompanharem a curva. O quad de reveal ocupa somente a mídia.
+      const pad = mode==='carousel' ? .09*rect.height : 0;
+      const left = Math.round((rect.left-viewport.left)*w/width);
+      const right = Math.round((rect.right-viewport.left)*w/width);
+      const top = Math.round((rect.top-pad-viewport.top)*h/height);
+      const bottom = Math.round((rect.bottom+pad-viewport.top)*h/height);
+      renderer.setViewport(left,h-bottom,right-left,bottom-top);
       renderer.render(plane,camera);
       image.style.opacity = '0';
     }

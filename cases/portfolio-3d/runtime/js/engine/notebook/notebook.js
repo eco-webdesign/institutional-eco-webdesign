@@ -52,6 +52,9 @@ export function notebook(ctx, glb, studio) {
     normal:new Vector3(0,-1,0).transformDirection(screen.matrixWorld),
     hw:dimensions.x*pixel.x/2, hh:dimensions.z*pixel.z/2
   };
+  const hinge = frame.worldToLocal(lid.getWorldPosition(new Vector3()));
+  // O indicador de câmera do GLB está deslocado para fora da tampa.
+  const cameraLight = lid.getObjectByProperty('name','lid_4');
   const details = new Map();
   model.traverse(o => {
     const m = o.material;
@@ -115,6 +118,7 @@ export function notebook(ctx, glb, studio) {
     const floating = look === basalt && !specs;
     frame.scale.setScalar(floating ? scale : 1);
     frame.position.set(0,0,0);
+    if (cameraLight?.material?.name==='Camera_Light') cameraLight.visible = !specs;
     if (shaded!==floating) {
       shaded = floating;
       for (const [m,original] of details) {
@@ -151,11 +155,16 @@ export function notebook(ctx, glb, studio) {
       lid.rotation.x = -mix(.5*angle,openAngle,opening)-settle;
       exposure(seconds);
     } else if (specs) {
-      const phase = motion ? time*.9 : 0;
-      const bank = -.053+.009*Math.cos(phase);
-      orientation(.155+.025*Math.sin(phase),.218+(1-opening)*.13,bank,frame.quaternion);
-      frame.position.y = stage.floatHeight+.026*Math.sin(phase*1.35);
-      lid.rotation.x = -mix(.025,1.94,opening);
+      // Manter o painel voltado para quem lê enquanto a base desce.
+      // A rotação do conjunto compensa a da tampa ao redor do mesmo eixo.
+      const phase = motion ? time*.82 : 0;
+      const lidAngle = mix(.5*angle,openAngle,opening);
+      const pitch = lidAngle-Math.PI/2+.117;
+      const bank = -.009+.006*Math.cos(phase);
+      orientation(.137+.011*Math.sin(phase),pitch,bank,frame.quaternion);
+      frame.position.copy(hinge).applyQuaternion(frame.quaternion).negate();
+      frame.position.y += .018*Math.sin(phase*1.35);
+      lid.rotation.x = -lidAngle;
     } else {
       const direction = Math.sign(look.yaw);
       const yaw = look.yaw*(1-progress)+direction*(1-intro)*.32;

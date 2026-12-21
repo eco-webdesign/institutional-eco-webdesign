@@ -7,6 +7,7 @@ export function carousel(root, signal) {
   const row = section.querySelector('.carousel__row');
   const track = row.parentElement;
   const cards = [...row.children];
+  const images = cards.map(card=>card.querySelector('img'));
   const count = section.querySelector('.carousel__count');
   const bar = section.querySelector('progress');
   const format = n => String(n).padStart(2,'0');
@@ -15,8 +16,7 @@ export function carousel(root, signal) {
     inset = section.querySelector('.carousel__header').offsetLeft;
     distance = Math.max(1,row.scrollWidth+2*inset-track.clientWidth);
     stops = cards.map(card=>card.offsetLeft);
-    const travel = distance-2*inset;
-    section.style.height = Math.ceil(innerHeight+Math.max(travel,1))+'px';
+    section.style.height = Math.ceil(innerHeight+distance)+'px';
     position = last = null;
     active = -1;
   }
@@ -67,10 +67,10 @@ export function carousel(root, signal) {
     const nearest = stops.reduce((best,stop,i) =>
       Math.abs(stop+x-inset)<Math.abs(stops[best]+x-inset) ? i : best,0);
     select(bar.value>.999 ? cards.length-1 : nearest);
-    const delta = (x-(last??x))/Math.max(1,dt*1800);
+    const delta = ((last??x)-x)/Math.max(1,dt*1800);
     velocity = damp(velocity,clamp(delta,-1,1),7.7,dt);
     last = x;
-    if (Math.abs(velocity)<.012) return null;
-    return { images:cards.map(card=>card.querySelector('img')), velocity:velocity*(innerWidth<=760 ? .5 : 1) };
+    if (!dt || Math.abs(velocity)<.002) return null;
+    return { images, velocity:velocity*(innerWidth<=760 ? .5 : 1) };
   };
 }

@@ -1,25 +1,34 @@
 import { clamp, smooth } from '../lib/math.js';
+import { cubicInOut } from '../engine/easing.js';
 
 export function specsSection(root) {
   const scroller = root.querySelector('.specs-scroller');
-  const panel = scroller?.querySelector('.specs-panels');
+  if (!scroller) return () => ({ specs:false, specProgress:0, specFade:0 });
+  const panel = scroller.querySelector('.specs-panels');
   const compact = matchMedia('(max-width:760px), (max-aspect-ratio:1.04)');
-  const rows = [...(panel?.querySelectorAll(':scope > div') || [])];
+  const pieces = [...panel.children];
+  const out = t => 1-(1-clamp(t))**3;
+
   return (vh,motion) => {
-    if (!scroller) return { specs:false, specProgress:0, specFade:0 };
     const rect = scroller.getBoundingClientRect();
-    const specProgress = clamp(-rect.top/Math.max(1,rect.height-vh));
-    const stacked = compact.matches;
     const specs = rect.top < vh && rect.bottom > 0;
-    const specFade = smooth(1-rect.top/vh,.4,1)*(1-smooth(specProgress,.52,.84));
-    panel.style.opacity = String(motion ? 1-smooth(specProgress,.47,.68) : 1);
-    if (specs) {
-      panel.classList.toggle('is-open',specFade > .1);
-      rows.forEach((row,i) => {
-        const amount = motion ? smooth(specProgress,i*.065-.02,i*.065+.12) : 1;
-        row.style.setProperty('--shown',String(amount));
-      });
-    }
-    return { specs, specProgress, specFade, stacked };
+    if (!specs) return { specs:false, specProgress:0, specFade:0 };
+    // O palco começa a subir enquanto as últimas telas ainda estão saindo.
+    // A dobradiça, a câmera e o texto respondem à mesma posição, sem timers.
+    const top = rect.top/vh;
+    const specProgress = clamp(-rect.top/Math.max(1,rect.height-vh));
+    const arrival = motion ? clamp((.46-top)/.706) : 1;
+    const opening = cubicInOut(.32+.68*arrival);
+    const exit = motion ? smooth(specProgress,.49,.84) : 0;
+    const specFade = 1-exit;
+    panel.style.opacity = String(out(arrival*2.4)*(1-smooth(exit,0,.5)));
+    pieces.forEach((piece,i) => {
+      const delay = .45*i/Math.max(1,pieces.length-1);
+      piece.style.setProperty('--shown',String(out((arrival-delay)/.55)));
+    });
+    return {
+      specs, specProgress, specFade, opening, stacked:compact.matches,
+      specOffset: Math.max(top,0)
+    };
   };
 }

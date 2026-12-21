@@ -87,7 +87,10 @@ async function start() {
         timeout = setTimeout(() => reject(Error('Tempo de carga excedido')),24000);
       })]);
     } finally { clearTimeout(timeout); }
-    if (!scene.lite) layer = imageLayer(scene.program,graphics.signal);
+    // O orçamento reduzido do terreno não precisa desativar os efeitos de leitura.
+    if (!new URLSearchParams(location.search).has('lite') && !navigator.connection?.saveData) {
+      layer = imageLayer(scene.program,graphics.signal,scene.lite);
+    }
   } catch (error) { fallback(error); }
 
   let displayed;

@@ -18,19 +18,31 @@ export function reveal(root, layer, signal) {
     mouse.y = e.clientY;
   },{passive:true,signal});
   document.documentElement.addEventListener('pointerleave',()=>{ mouse.x=-1; },{signal});
-  const panels = pictures.map(image=>({image,amount:0,hover:0,pointer:{x:.5,y:.5},mode:'reveal'}));
+  const panels = pictures.map(image=>({
+    image,amount:0,from:0,goal:0,elapsed:0,hover:0,pointer:{x:.5,y:.5},mode:'reveal'
+  }));
   function draw(motion,card,dt) {
     if (!layer) return;
     if (!motion) return layer.clear();
     const visible = [];
     for (const panel of panels) {
       const r = panel.image.getBoundingClientRect();
-      if (r.top>=innerHeight || r.bottom<=0) {
-        panel.amount = panel.hover = 0;
+      const ready = panel.image.tagName==='VIDEO'
+        ? panel.image.readyState>=2 : panel.image.complete && panel.image.naturalWidth>0;
+      const goal = ready && r.top<innerHeight && r.bottom>0 ? 1 : 0;
+      if (goal!==panel.goal) {
+        panel.goal = goal;
+        panel.from = panel.amount;
+        panel.elapsed = 0;
+      }
+      // Na inversão de uma rolagem curta, continuar do quadro que já apareceu.
+      panel.elapsed += dt;
+      panel.amount = panel.from+(goal-panel.from)*clamp(panel.elapsed/1.5);
+      if (!goal) {
+        panel.hover = 0;
         continue;
       }
       panel.rect = r;
-      panel.amount = clamp(panel.amount+dt/1.5);
       const x = (mouse.x-r.x)/r.width, y = 1-(mouse.y-r.y)/r.height;
       const over = fine.matches && panel.amount===1 && x>=0 && y>=0 && x<=1 && y<=1;
       if (over) {
@@ -38,7 +50,7 @@ export function reveal(root, layer, signal) {
         panel.pointer.y = damp(panel.pointer.y,y,14,dt);
       }
       panel.hover = damp(panel.hover,over?1:0,over?9:5,dt);
-      if (panel.amount<1 || panel.hover>.001 || panel.image.tagName==='VIDEO') visible.push(panel);
+      if (panel.amount<1 || panel.hover>.001) visible.push(panel);
     }
     if (card) {
       for (const image of card.images) {

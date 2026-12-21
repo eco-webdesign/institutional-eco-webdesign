@@ -8,8 +8,8 @@ export function montarCase(hospedeiro, projeto) {
     : ['01 — Poytara', '02 — O projeto', '03 — Objetivo'];
   const secoes = projeto.sections.map((secao, indice) => {
     const midia = secao.video
-      ? `<div class="case-media"><video src="${urlArquivo(secao.video)}" poster="${urlArquivo(secao.poster || '')}" muted loop playsinline autoplay></video><button type="button" class="case-play" aria-pressed="true" aria-label="Pausar vídeo"><span class="case-play__ico" aria-hidden="true"></span></button></div>`
-      : `<img src="${urlArquivo(secao.image)}" alt="${secao.alt || ''}">`;
+      ? `<div class="case-media"><video crossorigin="anonymous" src="${urlArquivo(secao.video)}" poster="${urlArquivo(secao.poster || '')}" muted loop playsinline autoplay></video><button type="button" class="case-play" aria-pressed="true" aria-label="Pausar vídeo"><span class="case-play__ico" aria-hidden="true"></span></button></div>`
+      : `<img crossorigin="anonymous" src="${urlArquivo(secao.image)}" alt="${secao.alt || ''}">`;
     const meta = secao.meta
       ? `<dl class="meta">${secao.meta.map((linha) => `<div><dt>${linha[0]}</dt>${[linha[1]].flat().map(valor => `<dd>${linha[2] ? `<a href="${linha[2]}">${valor}</a>` : valor}</dd>`).join('')}</div>`).join('')}</dl>`
       : '';
@@ -22,7 +22,7 @@ export function montarCase(hospedeiro, projeto) {
   const carrossel = projeto.carousel.length
     ? `<section class="carousel"><div class="carousel__pin"><header class="carousel__header"><div><p class="case-label">04 — As telas</p><h2>UX e UI pensada para todos os dispositivos.</h2></div><p class="case-hint">Role a página para passar pelas telas. Clique numa tela para ampliar.</p></header><div class="carousel__track"><div class="carousel__row">${projeto.carousel.map(([src, legenda], indice) => {
         const phone = src.includes('mobile') ? ' is-phone' : '';
-        return `<button type="button" class="carousel__card${phone}" data-caption="${legenda}" data-index="${indice}" aria-label="Ampliar tela ${indice + 1} de ${projeto.carousel.length}: ${legenda}"><img src="${urlArquivo(src)}" alt="${legenda}"><span class="carousel__card-caption">${legenda}</span></button>`;
+        return `<button type="button" class="carousel__card${phone}" data-caption="${legenda}" data-index="${indice}" aria-label="Ampliar tela ${indice + 1} de ${projeto.carousel.length}: ${legenda}"><img crossorigin="anonymous" src="${urlArquivo(src)}" alt="${legenda}"><span class="carousel__card-caption">${legenda}</span></button>`;
       }).join('')}</div></div><div class="carousel__meta"><progress max="1" value="0" aria-label="Progresso da galeria"></progress><p class="carousel__count">01 / ${String(projeto.carousel.length).padStart(2, '0')}</p></div></div></section>`
     : '';
 
@@ -36,6 +36,18 @@ export function montarCase(hospedeiro, projeto) {
     : '';
 
   hospedeiro.innerHTML = secoes + carrossel + specs;
+  // Se o servidor recusar CORS, a mídia ainda pode ser exibida pelo HTML.
+  // Uma única nova tentativa, sem enviar a resposta opaca ao WebGL.
+  for (const item of hospedeiro.querySelectorAll('img[crossorigin],video[crossorigin]')) {
+    item.addEventListener('error', () => {
+      if (!item.isConnected || !item.src || new URL(item.src).origin === location.origin) return;
+      const url = item.src;
+      item.dataset.nativeOnly = '';
+      item.style.opacity = '';
+      item.removeAttribute('crossorigin');
+      item.src = url;
+    }, { once:true });
+  }
   hospedeiro.querySelectorAll('.carousel__card').forEach((card) => {
     card.addEventListener('click', () => abrirLightbox(card.querySelector('img')));
   });
