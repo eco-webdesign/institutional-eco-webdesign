@@ -173,6 +173,8 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
   color:rgb(255 255 255 / .3); letter-spacing:normal; text-transform:uppercase;
   border:0; translate:0 calc(-14px * (1 - var(--hero-fade)));
 }
+/* Os dados continuam na ficha e voltam ao pré-visualizar o próximo projeto. */
+[data-project="poytara"]:not(.eco-preview) .is-rock-scene .hero__words { display:none; }
 .is-rock-scene .hero__word { display:block; }
 .is-rock-scene .hero__word::before { display:none; }
 .is-rock-scene .hero__scroll {
@@ -185,6 +187,22 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
   color:rgb(255 255 255 / .45); background:none; font:400 14px/1 "Reddit Sans",sans-serif;
   width:auto; height:auto; white-space:nowrap; letter-spacing:.14px;
 }
+.is-rock-scene .hero__scroll--line {
+  overflow:hidden;
+}
+.hero__scroll--line .eco-descent::after {
+  content:""; width:2px; height:clamp(52px,9svh,80px); background:rgb(255 255 255 / .84);
+  transform-origin:top; animation:eco-scroll-line 1.8s ease-in-out infinite;
+}
+.eco-paused .hero__scroll--line .eco-descent::after,
+.hero__scroll--line[tabindex="-1"] .eco-descent::after { animation:none; }
+@keyframes eco-scroll-line {
+  0% { transform:translateY(0) scaleY(0); opacity:0; }
+  10% { opacity:1; }
+  42% { transform:translateY(0) scaleY(.65); }
+  69% { transform:translateY(52%) scaleY(.48); opacity:1; }
+  92%,100% { transform:translateY(100%) scaleY(0); opacity:0; }
+}
 .eco-descent svg { width:20px; height:52px; color:rgb(255 255 255 / .72); }
 .is-rock-scene .hero__scroll[tabindex="-1"] { pointer-events:none; }
 [data-project] .preloader { background:#0b0b0b; gap:8px; transition:opacity .45s ease-out,visibility .45s; }
@@ -193,13 +211,64 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
 [data-project] .preloader__track { width:min(320px,60vw); height:3px; margin-top:14px; }
 [data-project] .preloader__fill { position:relative; background:linear-gradient(to right,#0071e3,#174ea6); box-shadow:0 0 13px #0071e3; }
 [data-project] .preloader__fill:after { content:""; position:absolute; right:-3px; top:-2px; width:7px; height:7px; border-radius:50%; background:white; box-shadow:0 0 9px 3px #689be9; }
+@property --eco-glide {
+  syntax:"<length>";
+  inherits:false;
+  initial-value:3px;
+}
 @media (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .is-rock-scene .eco-pointer:not([hidden]) {
     display:block; position:fixed; top:-7px; left:-7px; z-index:70; width:14px; height:14px;
     background:white; border-radius:50%; pointer-events:none; transition:scale .3s;
   }
   .is-rock-scene .eco-pointer.link { outline:4px solid #ffffff50; }
+  [data-project="poytara"]:not(.eco-preview) .eco-pointer:not([hidden]) {
+    background:none; outline:none;
+  }
+
+  /* O halo acompanha o ponto real e perde intensidade quando o mouse para. */
+  [data-project="poytara"]:not(.eco-preview) .eco-pointer::before {
+    content:""; position:absolute; inset:-25px; border-radius:50%;
+    background:radial-gradient(closest-side,#64caff52 0%,#139dd936 30%,#1180df15 59%,transparent 100%);
+    opacity:.09; scale:.70;
+    transition:opacity .64s ease-out, scale .64s ease-out;
+  }
+  [data-project="poytara"]:not(.eco-preview,.eco-paused) .eco-pointer.moving::before {
+    opacity:.88; scale:1; transition-duration:.1s,.16s;
+  }
+  [data-project="poytara"]:not(.eco-preview) .eco-pointer__shape {
+    position:absolute; inset:-3px; filter:drop-shadow(0 1px 2px #001a3a66);
+    transition:scale .2s;
+  }
+  .eco-pointer.link .eco-pointer__shape { scale:1.13; }
+
+  /* Contornos com os mesmos segmentos permitem interpolar a ponta, o V
+     e a abertura do anel continuamente, mesmo se o gesto inverter. */
+  :where([data-project="poytara"]:not(.eco-preview)) .eco-pointer__shape::before {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(45deg,#1696cf,#139dd9 48%,#58bbe8);
+    clip-path:path("M3.5 2.1 Q10.9 5.4 18.3 8.7 Q20.9 10 18.3 11.3 Q10.9 14.6 3.5 17.9 Q.5 19.2 1.9 16.2 Q3.4 13.55 4.9 10.9 Q5.4 10 4.9 9.1 Q3.4 6.45 1.9 3.8 Q.5 .8 3.5 2.1 Z M10 10 C10 10 10 10 10 10 C10 10 10 10 10 10 C10 10 10 10 10 10 C10 10 10 10 10 10 Z");
+    rotate:90deg;
+    transition:clip-path .34s cubic-bezier(.25,.08,.2,1),rotate .26s ease-in-out,--eco-glide .24s,scale .22s;
+    animation:eco-pointer-glide 1.65s ease-in-out infinite;
+  }
+  .eco-pointer.in-carousel .eco-pointer__shape::before { rotate:0deg; }
+  .eco-poytara-intro .eco-pointer__shape::before,
+  .eco-pointer.on-media .eco-pointer__shape::before {
+    clip-path:path("M10 3 Q14.04 3 16.06 6.5 Q18.08 10 16.06 13.5 Q14.04 17 10 17 Q8.12 17 6.5 16.06 Q3.99 14.61 3.24 11.81 Q2.75 10 3.24 8.19 Q3.99 5.39 6.5 3.94 Q8.12 3 10 3 Z M10 7.2 C8.45 7.2 7.2 8.45 7.2 10 C7.2 11.55 8.45 12.8 10 12.8 C11.55 12.8 12.8 11.55 12.8 10 C12.8 8.45 11.55 7.2 10 7.2 Z");
+    --eco-glide:0px; animation-play-state:paused;
+  }
+  .eco-poytara-intro .eco-pointer__shape::before {
+    scale:calc(.57143 + .42857 * var(--eco-proximity,.5));
+    transition-duration:.34s,.26s,.24s,0s;
+  }
+  .eco-paused .eco-pointer__shape::before { animation-play-state:paused; transition:none; }
+  @keyframes eco-pointer-glide {
+    0%, 90%, 100% { transform:translateX(0); }
+    42% { transform:translateX(var(--eco-glide,3px)); }
+  }
   .is-rock-scene:has(dialog[open]) .eco-pointer { display:none; }
+  .is-rock-scene:has(.eco-pointer:not([hidden])):not(:has(dialog[open])) { cursor:none; }
   .is-rock-scene:has(.eco-pointer:not([hidden])):not(:has(dialog[open])) :is(main,main *, .eco-actions button) { cursor:none; }
 }
 @media(max-width:767px) {
@@ -243,7 +312,6 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
 .eco-changing :is(.site-brand,.hero,.case,.project-return,.credits) {
   opacity:var(--route-visibility,1);
 }
-.is-rock-scene:has(.eco-pointer:not([hidden])):not(:has(dialog[open])) { cursor:none; }
 @media(prefers-reduced-motion:reduce) {
   .is-rock-scene .project-return { height:72svh; }
 }

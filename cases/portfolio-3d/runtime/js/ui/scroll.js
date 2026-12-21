@@ -35,7 +35,9 @@ export function scrollState(root, tail, fade, indicator, signal) {
     document.documentElement.classList.toggle('eco-preview',preview);
     const heroOpacity = rock ? smooth(seconds,1.3,2.05)*(1-clamp(scrollY/140)) : 1-smooth(approach,0,.33);
     fade(preview ? smooth(reveal,.54,.94) : heroOpacity);
-    indicator(rock ? scrollY/440 : approach,seconds);
+    const poytara = rock && project === 'poytara' && !preview;
+    document.documentElement.classList.toggle('eco-poytara-intro',poytara && rect.top >= vh);
+    indicator(rock ? scrollY/440 : approach,seconds,poytara);
     const curtain = rock ? clamp((dissolve-.21)/.29) : smooth(approach,.54,1);
     const studio = specs.specs && specs.specFade > 0;
     const cover = preview ? 1-back : studio ? 1-specs.specFade : (curtain>.999 ? 1 : curtain)*(1-back);

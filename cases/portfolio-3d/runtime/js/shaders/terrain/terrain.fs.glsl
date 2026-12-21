@@ -1,4 +1,6 @@
 uniform sampler2D uDiffuse, uRough, uBaked, uField, uSparkMap;
+uniform vec3 uEcoBlue;
+uniform float uPoytara;
 uniform vec3 uHaze, uGlow, uSun, uLamp;
 uniform float uMaria, uTime;
 varying vec3 vWorld;
@@ -50,20 +52,22 @@ vec3 lunarSurface(){
   value *= .87+1.35*max(0.,.86-rough);
   value += .013*spec;
   float shade = 1.-.45*exp(-dot(vWorld.xz,vWorld.xz)*1.18);
-  vec3 base = vec3(.49,.89,1.40)*value*shade*occlusion;
+  vec3 keyColor = mix(vec3(.49,.89,1.40),vec3(.16)+2.4*uEcoBlue,uPoytara);
+  vec3 base = keyColor*value*shade*occlusion;
   // Reflexo suave da tela sobre a crista.
   vec2 d = vWorld.xz-vec2(-.035,-.58);
   float bounce = exp(-dot(d,d)*1.06)*(.65+.35*uOpen)*(.73+.63*uLuma);
   float skyView = smoothstep(.21,.91,abs(facet.y));
   float screenLight = bounce*(.303+2.35*albedo)*(.18+.82*facing)*(.32+1.02*occlusion);
-  base += mix(vec3(.58,.75,1.),vec3(.91,.96,1.),smoothstep(.11,.63,screenLight))
+  vec3 spill = mix(vec3(.58,.75,1.),vec3(.11)+1.55*uEcoBlue,uPoytara);
+  base += mix(spill,vec3(.91,.96,1.),smoothstep(.11,.63,screenLight))
     *screenLight*(.49+.51*skyView);
   // Reflexo da tela visto em ângulo mais alto durante a aproximação.
   vec3 towardScreen = normalize(vec3(-.42,1.94,-1.05)-vWorld);
   float reflected = max(0.,dot(n,normalize(view+towardScreen)));
   float sheen = pow(reflected,mix(62.,15.,rough));
   base += vec3(.42,.46,.49)*bounce*sheen*skyView*smoothstep(.02,.26,uTravel);
-  base += vec3(.035,.065,.115)*crown*(.32+.68*facing)*occlusion;
+  base += mix(vec3(.035,.065,.115),.21*uEcoBlue,uPoytara)*crown*(.32+.68*facing)*occlusion;
   // A lanterna é uma fonte local. O relevo decide quais faces recebem
   // luz difusa e quais devolvem um reflexo especular em direção ao olho.
   vec3 toLamp = uLamp-vWorld;
@@ -85,7 +89,10 @@ vec3 lunarSurface(){
   // e acumula apenas a energia dos grãos que alcançam esta parte da pedra.
   float dustIncoming = texture2D(uSparkMap,vField).r;
   float speck = dustIncoming*(.066+.97*albedo)*(.24+.76*facing);
-  vec3 local = vec3(.79,.88,1.)*(lamp+speck)*(.48+.52*occlusion);
+  // Compensação de luminância da luz azul. Os grãos conservam um centro claro.
+  vec3 lampColor = mix(vec3(.79,.88,1.),2.7*uEcoBlue,uPoytara);
+  vec3 speckColor = mix(vec3(.79,.88,1.),lampColor,.55*uPoytara);
+  vec3 local = (lampColor*lamp+speckColor*speck)*(.48+.52*occlusion);
   float haze = smoothstep(3.,26.,range);
   vec2 wind = vec2(1.,.35)*uTime*.20;
   float cloud = mist(vWorld.xz*vec2(.52,.86)-wind*.4+vWorld.y*.13);
@@ -93,9 +100,10 @@ vec3 lunarSurface(){
   float veil = cloud*cloud*low;
   float left = exp(-.045*pow(abs(vWorld.x+4.),2.));
   vec3 ambient = vec3(.014,.035,.067)+left*vec3(.006,.020,.039);
+  ambient = mix(ambient,vec3(.005,.007,.012)+uEcoBlue*(.099+.069*left),uPoytara);
   vec3 ground = mix(base,ambient,.45*haze) + ambient*(.095+veil*(.64+.57*left));
   float shaft = exp(-pow(abs(vWorld.x+.46*range)*.13,2.));
-  ground += vec3(.029,.079,.142)*shaft*smoothstep(10.,26.,range);
+  ground += mix(vec3(.029,.079,.142),.265*uEcoBlue,uPoytara)*shaft*smoothstep(10.,26.,range);
   float wall = (1.-smoothstep(2.28,3.56,length(vWorld.xz)))*(1.-smoothstep(-2.,-1.28,vWorld.y));
   float minerals = clamp(.62+albedo*10.5+(.81-rough),.44,1.56);
   vec3 scattering = vec3(.010,.015,.022)*max(0.,-n.x)*wall;

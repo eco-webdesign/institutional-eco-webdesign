@@ -51,7 +51,7 @@ export async function hero(host, step, availability, signal) {
   const screens = new Map(posters);
   const ctx = composition(renderer,program,level);
   const { shared, camera } = ctx;
-  sky(ctx);
+  sky(ctx, mist, maps.uRough);
   const water = lagoon(ctx);
   const sparks = particles(ctx);
   const { bake,surface,field } = terrain(ctx,maps,sparks.light);
@@ -63,6 +63,7 @@ export async function hero(host, step, availability, signal) {
 
   function select(project, settled = false) {
     look = ctx.select(project.landscape);
+    shared.uPoytara.value = Number(project.id === 'poytara');
     water.visible = project.landscape === 'lagoon';
     shared.uLuma.value = .3;
     sparks.enable(water.visible);
@@ -126,7 +127,8 @@ export async function hero(host, step, availability, signal) {
     let opening = Math.max(intro,state.progress);
     if (state.specs) opening = studioView(camera,state);
     else {
-      move({ ...state,intro,seconds,target:lunar ? laptop.target : null },shared.uPointer.value);
+      move({ ...state, intro, seconds, target:lunar ? laptop.target : null,
+        poytara:shared.uPoytara.value > .5 },shared.uPointer.value);
       if (lunar) {
         controls.illuminate(camera,time.delta,state.motion);
         sparks.illuminate(field,camera);

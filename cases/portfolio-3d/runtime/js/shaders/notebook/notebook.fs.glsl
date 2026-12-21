@@ -1,3 +1,5 @@
+uniform vec3 uEcoBlue;
+uniform float uPoytara;
 uniform sampler2D uStudio;
 uniform float uMaria, uShowcase;
 uniform vec3 uSun, uGlow;
@@ -31,8 +33,9 @@ void main(){
   }
   if(uMaria<.5){
     float sky = .15+.85*max(n.y,0.);
-    vec3 zinc = vec3(.105,.166,.273)*sky;
-    zinc += vec3(.044,.065,.115)*(edge+key*.27);
+    float eco = uPoytara*(1.-uShowcase);
+    vec3 zinc = mix(vec3(.105,.166,.273),vec3(.061)+uEcoBlue*.35,eco)*sky;
+    zinc += mix(vec3(.044,.065,.115),uEcoBlue*.22,eco)*(edge+key*.27);
     float nearScreen = 1.-smoothstep(2.,7.,length(cameraPosition-vWorld));
     body = (.13*body+.055*env+zinc*vec3(.84,1.,1.05))*(1.-.54*nearScreen);
     body += vec3(.004,.034,.079)*(1.-nearScreen);

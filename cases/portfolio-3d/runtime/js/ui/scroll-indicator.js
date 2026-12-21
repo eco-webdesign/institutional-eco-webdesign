@@ -10,11 +10,19 @@ export function indicator(node, section) {
   prompt.textContent = 'Desça para continuar';
   prompt.insertAdjacentHTML('beforeend','<svg viewBox="0 0 20 52" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0V52" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>');
   button.append(prompt);
-  const path = prompt.querySelector('path');
+  const wave = prompt.querySelector('svg');
+  const path = wave.querySelector('path');
   button.onclick = () => jumpTo(section);
   node.replaceWith(button);
-  return (progress,seconds) => {
-    if (document.body.classList.contains('is-rock-scene') && progress<.3) {
+  let straightLine = false;
+  return (progress,seconds,poytara) => {
+    if (straightLine !== poytara) {
+      straightLine = poytara;
+      button.classList.toggle('hero__scroll--line',straightLine);
+      if (straightLine) wave.remove();
+      else prompt.append(wave);
+    }
+    if (!straightLine && document.body.classList.contains('is-rock-scene') && progress<.3) {
       const cursor = (seconds%1.8)/1.8;
       const bump = 7*Math.sin(cursor*Math.PI*2)*Math.sin(cursor*Math.PI);
       const y = 80*cursor-14;

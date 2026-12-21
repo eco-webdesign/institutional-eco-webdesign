@@ -12,21 +12,34 @@ export function animatedCamera(camera, shots) {
   const gaze = new Vector3(), near = new Vector3(), focus = new Vector3();
   // A origem do palco fica no eixo da coluna. A direção de visão é -Z.
   // O ponto de chegada é a tela aberta, sem as pequenas oscilações da base.
-  return ({ progress, specs, portrait, intro, seconds, cover, target }, pointer) => {
+  return ({ progress, specs, portrait, intro, seconds, cover, target, poytara }, pointer) => {
     if (target) {
       const t = cubicInOut(progress);
       const retreat = Math.max(0,1-seconds/1.72);
-      const z = 9.0714 - 7.5 * retreat**4;
+      const restZ = 9.0714;
+      const z = restZ - 7.5 * retreat**4;
       const dx = pointer.x * Math.min(camera.aspect,2) * .34;
       const dy = pointer.y * .28;
-      camera.position.set(dx,dy,z);
+      gaze.set(0,-.0706*z,0);
+      if (poytara) {
+        // Transladar o olho e a mira juntos solta a coluna do centro.
+        // A pequena rotação residual é comum ao terreno, à luz e ao céu.
+        const x = -.31*dx*z/restZ, y = -.34*dy*z/restZ;
+        camera.position.set(x,y,z);
+        gaze.x = x-.011*dx*z;
+        gaze.y += y-.016*dy*z;
+      } else {
+        camera.position.set(dx,dy,z);
+      }
       focus.copy(target.center).addScaledVector(target.up,-.10*target.hh);
       const span = Math.max(target.hh,target.hw/camera.aspect);
       const reach = span / (.72*Math.tan(Math.PI/6));
       near.copy(focus).addScaledVector(target.normal,reach);
-      near.x += dx*.35*reach/z;
-      near.y += dy*.35*reach/z;
-      gaze.set(0,-.0706*z,0).sub(camera.position).setLength(camera.position.distanceTo(focus))
+      // Recuperar o enquadramento da tela aberta no fim da aproximação.
+      const framing = .35*reach/z*(poytara ? t : 1);
+      near.x += dx*framing;
+      near.y += dy*framing;
+      gaze.sub(camera.position).setLength(camera.position.distanceTo(focus))
           .add(camera.position).lerp(focus,t);
       camera.position.lerp(near,t);
       camera.lookAt(gaze);
