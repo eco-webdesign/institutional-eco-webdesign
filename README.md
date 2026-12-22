@@ -32,7 +32,7 @@ Ver `cases/poytara/notebook/ATTRIBUTION.md` e `cases/poytara/notebook/LICENSE-MI
 Pacote em `cases/portfolio-3d/`. Base jsDelivr (tag fixa):
 
 ```
-https://cdn.jsdelivr.net/gh/eco-webdesign/institutional-eco-webdesign@v0.8.3/cases/portfolio-3d/
+https://cdn.jsdelivr.net/gh/eco-webdesign/institutional-eco-webdesign@v0.8.4/cases/portfolio-3d/
 ```
 
 As páginas Interago carregam `runtime/css/portfolio.css`, o importmap de Three.js e `runtime/js/boot.js` a partir dessa base. Rotas públicas: `/vitrine-de-projetos/poytara` e `/vitrine-de-projetos/maria-brasileira`.

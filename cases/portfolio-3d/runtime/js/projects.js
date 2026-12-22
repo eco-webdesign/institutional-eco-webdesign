@@ -77,47 +77,94 @@ export const PROJECTS = {
     id: 'maria-brasileira',
     landscape: 'basalt',
     path: '/vitrine-de-projetos/maria-brasileira',
-    title: 'Maria Brasileira — Eco Webdesign',
+    title: 'Eco Webdesign | Maria Brasileira',
     words: [
-      'Limpeza Residencial',
-      'Limpeza Empresarial',
-      'Passadoria',
-      'Limpeza de Vidros'
+      'Maio de 2026',
+      'Consultoria Digital e Webdesign Profissional',
+      'Estudos de UX / UI e Sistema de Compras',
+      'SEO, Manutenção e Acompanhamento'
     ],
-    clientLogo: 'assets/case-maria/logo-maria-brasileira-verde.svg',
+    clientLogo: 'assets/brand/maria-brasileira-logo-white.svg',
     clientAlt: 'Maria Brasileira',
-    video: 'assets/case-maria/video-limpeza-residencial-1080.mp4',
+    video: 'assets/screen/maria-scroll.mp4',
+    videoWebm: 'assets/screen/maria-scroll.webm',
     sections: [
       {
         layout: 'left',
-        video: 'assets/case-maria/video-limpeza-residencial-1080.mp4',
-        poster: 'assets/case-maria/imagem-limpeza-residencial.jpg',
-        alt: 'Limpeza residencial Maria Brasileira',
+        video: 'assets/screen/maria-scroll.mp4',
+        poster: 'assets/case-maria/maria-home.jpg',
+        alt: 'Navegação pelo site da Maria Brasileira',
         label: 'Maria Brasileira',
-        title: 'Limpeza que transforma, confiança que conquista.',
-        text: 'A Maria Brasileira transforma limpeza em cuidado, com profissionais preparados e um padrão que você pode confiar.'
+        title: 'A Maria Brasileira é a maior rede de limpeza residencial e empresarial do Brasil, com mais de 500 unidades presentes em todos os estados e mais de 1 milhão de atendimentos por ano, unindo praticidade, profissionais treinados e contratação online.'
       },
       {
         layout: 'right',
-        image: 'assets/case-maria/maria.jpg',
-        alt: 'Maria Brasileira',
+        image: 'assets/case-maria/maria-home.jpg',
+        alt: 'Página inicial do site da Maria Brasileira',
         label: 'O projeto',
         meta: [
+          ['Data', 'Maio de 2026'],
           ['Cliente', 'Maria Brasileira Franchising Ltda.'],
+          [
+            'Serviços',
+            [
+              'Consultoria Digital',
+              'Sistema de Compras',
+              'SEO',
+              'Webdesign Profissional',
+              'Estudos de UX / UI',
+              'Manutenção e Acompanhamento'
+            ]
+          ],
+          ['Tempo de desenvolvimento', '12 meses'],
           ['Link', 'mariabrasileira.com.br', 'https://www.mariabrasileira.com.br/']
         ]
       },
       {
         layout: 'wide',
-        image: 'assets/case-maria/imagem-limpeza-empresarial.jpg',
-        alt: 'Limpeza empresarial Maria Brasileira',
-        label: 'Serviços',
-        title: 'Serviços da Maria Brasileira',
-        text: 'Limpeza Residencial. Limpeza Empresarial. Passadoria. Limpeza de Vidros.'
+        image: 'assets/case-maria/maria-unidades.jpg',
+        alt: 'Busca de unidades e contratação online no site da Maria Brasileira',
+        label: 'Objetivo',
+        title: 'Conectar clientes à unidade mais próxima e simplificar a contratação online',
+        text: 'O principal objetivo no webdesign da Maria Brasileira foi organizar o portfólio completo de serviços e transformar a busca em contratação rápida, conectando cada cliente à unidade mais próxima por geolocalização, CEP ou cidade em uma navegação leve e confiável.'
       }
     ],
-    carousel: [],
-    specs: []
+    carousel: [
+      ['assets/case-maria/carousel/home-desktop.jpg', 'Home'],
+      ['assets/case-maria/carousel/servicos-desktop.jpg', 'Serviços'],
+      ['assets/case-maria/carousel/unidades-desktop.jpg', 'Unidades'],
+      ['assets/case-maria/carousel/home-mobile.jpg', 'Home'],
+      ['assets/case-maria/carousel/servicos-mobile.jpg', 'Serviços'],
+      ['assets/case-maria/carousel/limpeza-residencial-desktop.jpg', 'Limpeza Residencial'],
+      ['assets/case-maria/carousel/unidades-mobile.jpg', 'Unidades'],
+      ['assets/case-maria/carousel/sobre-nos-mobile.jpg', 'Sobre Nós'],
+      ['assets/case-maria/carousel/limpeza-empresarial-desktop.jpg', 'Limpeza Empresarial'],
+      ['assets/case-maria/carousel/passadoria-desktop.jpg', 'Passadoria'],
+      ['assets/case-maria/carousel/limpeza-residencial-mobile.jpg', 'Limpeza Residencial'],
+      ['assets/case-maria/carousel/limpeza-empresarial-mobile.jpg', 'Limpeza Empresarial'],
+      ['assets/case-maria/carousel/sobre-nos-desktop.jpg', 'Sobre Nós'],
+      ['assets/case-maria/carousel/passadoria-mobile.jpg', 'Passadoria'],
+      ['assets/case-maria/carousel/seja-profissional-mobile.jpg', 'Seja Profissional'],
+      ['assets/case-maria/carousel/seja-profissional-desktop.jpg', 'Seja Profissional']
+    ],
+    specs: [
+      {
+        title: '03 Cores',
+        colors: [
+          ['#006A42', 'Primária'],
+          ['#FDC738', 'Secundária'],
+          ['#104C7C', 'Apoio']
+        ]
+      },
+      {
+        title: 'Tipografia',
+        items: ['Cabeçalhos - Sua (Bold / Black)', 'Parágrafos - Sua (Regular)']
+      },
+      {
+        title: 'Animações e Conceitos',
+        items: ['Smooth Scroll', 'ScrollTrigger & AOS', 'Carrosseis', 'Geolocalização & Checkout Online']
+      }
+    ]
   }
 };
 
