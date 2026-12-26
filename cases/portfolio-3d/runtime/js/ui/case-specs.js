@@ -26,9 +26,12 @@ export function specsSection(root) {
       const delay = .45*i/Math.max(1,pieces.length-1);
       piece.style.setProperty('--shown',String(out((arrival-delay)/.55)));
     });
+    const stacked = compact.matches;
+    // No empilhado, o celular ocupa o vão abaixo dos cartões.
+    const panelEnd = stacked ? clamp(panel.getBoundingClientRect().bottom/Math.max(vh,1),0,.92) : 0;
     return {
-      specs, specProgress, specFade, opening, stacked:compact.matches,
-      specOffset: Math.max(top,0)
+      specs, specProgress, specFade, opening, stacked,
+      specOffset: Math.max(top,0), panelEnd
     };
   };
 }

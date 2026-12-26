@@ -1,0 +1,17 @@
+Editable Screen Handset — Mint
+https://mint.gg/examples/phone-screen-mockup/index.html
+https://mint.gg/free-3d-models/modern-smartphone
+GLB original (modelo com tela editável)
+https://mint.gg/examples/free-model-options/editable-screen-handset.glb
+SHA-256 dd4774c0c785647536611bb547ee257d012b5d5a3e1af72cb4e5d2561cad4f20
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+
+O GLB foi mantido intacto. Os materiais, a tela e a orientação são ajustados
+pelo runtime da Eco Webdesign. A licença CC0 se aplica ao modelo da Mint.
+
+poytara-mobile-preview.mp4 é uma demonstração animada, sem áudio, montada
+com as capturas home-mobile.jpg, catalogo-mobile.jpg e produto-betta-mobile.jpg
+do case da Poytara. maria-mobile-preview.mp4 segue o mesmo formato com
+home-mobile.jpg, servicos-mobile.jpg e unidades-mobile.jpg da Maria Brasileira.
+As capturas e a montagem não são parte do modelo CC0.
+Consultar NOTICE.md e LICENCAS.md do projeto.

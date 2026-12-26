@@ -1,6 +1,7 @@
 import { createRenderer } from '../gl/renderer.js';
 import { loadTexture } from '../gl/texture.js';
 import { assetUrl } from '../lib/asset-url.js';
+import { report } from '../lib/log.js';
 import { quality } from '../lib/lite-mode.js';
 import { screenSize } from '../lib/vec4.js';
 import { stats } from '../lib/debug-stats.js';
@@ -61,7 +62,26 @@ export async function hero(host, step, availability, signal) {
   const controls = orbit(host,shared,signal,surface);
   let look, introTime = 0, available = true, dirty = true;
 
+  let phone, requested = false, shown;
+  const usesPhone = project => Boolean(project?.phonePoster && project?.phoneVideo);
+  function preparePhone() {
+    if (requested) return;
+    requested = true;
+    import('./phone.js').then(module => {
+      if (!signal.aborted) return module.loadPhone(ctx,signal);
+    }).then(device => {
+      if (signal.aborted) { device?.dispose(); return; }
+      phone = device;
+      if (shown) phone.select(shown);
+      dirty = true;
+    }).catch(error => {
+      if (signal.aborted) return;
+      report('Celular 3D',error);
+    });
+  }
+
   function select(project, settled = false) {
+    shown = project;
     look = ctx.select(project.landscape);
     shared.uPoytara.value = Number(project.id === 'poytara');
     water.visible = project.landscape === 'lagoon';
@@ -70,6 +90,7 @@ export async function hero(host, step, availability, signal) {
     controls.reset();
     introTime = settled ? 6 : 0;
     laptop.select(project,screens.get(project.id),settled);
+    phone?.select(project);
     if (available) bake();
     sparks.reset();
     dirty = true;
@@ -84,6 +105,7 @@ export async function hero(host, step, availability, signal) {
   handleContext(renderer.domElement,() => {
     available = false;
     laptop.play(false);
+    phone?.pause();
     availability(false);
   },() => {
     bake(true);
@@ -95,9 +117,16 @@ export async function hero(host, step, availability, signal) {
   let lastKey = '';
   function draw(state, time, now) {
     if (!available) return;
-    laptop.play(state.visible && state.cover<1 && state.motion && !document.hidden);
+    const handset = usesPhone(shown);
+    if (handset && (state.page>2 || state.specs)) preparePhone();
+    // A abertura usa o notebook. Na ficha o celular permanece oculto
+    // mesmo se a carga do Mint ainda estiver em andamento.
+    const showPhone = handset && state.specs && state.visible;
+    laptop.play(!showPhone && state.visible && state.cover<1 && state.motion && !document.hidden);
+    if (!showPhone) phone?.update(false,state,time.elapsed);
+    glb.model.visible = !showPhone;
     if (!state.visible) { dirty = true; return; }
-    const key = [state.motion,state.specs,state.cover,state.progress,state.specProgress,state.page].join('/');
+    const key = [state.motion,showPhone,state.specs,state.cover,state.progress,state.specProgress,state.page,shown?.id].join('/');
     if (!dirty && !state.motion && lastKey === key) return;
     dirty = false;
     lastKey = key;
@@ -125,7 +154,8 @@ export async function hero(host, step, availability, signal) {
     ctx.world.visible = !state.specs;
     shared.uShowcase.value = state.specs ? 1 : 0;
     let opening = Math.max(intro,state.progress);
-    if (state.specs) opening = studioView(camera,state);
+    if (showPhone) phone?.update(true,state,time.elapsed);
+    else if (state.specs) opening = studioView(camera,state);
     else {
       move({ ...state, intro, seconds, target:lunar ? laptop.target : null,
         poytara:shared.uPoytara.value > .5 },shared.uPointer.value);
@@ -134,14 +164,18 @@ export async function hero(host, step, availability, signal) {
         sparks.illuminate(field,camera);
       } else sparks.tick();
     }
-    laptop.pose({ ...state,time:time.elapsed,seconds,look,opening,intro });
+    if (!showPhone) laptop.pose({ ...state,time:time.elapsed,seconds,look,opening,intro });
     post.render(state.cover,state.specs ? .06 : look.bloom);
     meter?.(now);
   }
   document.addEventListener('visibilitychange',() => {
-    if (document.hidden) laptop.play(false);
+    if (document.hidden) {
+      laptop.play(false);
+      phone?.pause();
+    } else dirty = true;
   },{ signal });
   signal.addEventListener('abort', () => {
+    phone?.dispose();
     laptop.dispose();
     ctx.dispose();
     for (const map of [studio,mist,grain,erosion,dots,...screens.values(),...Object.values(maps)]) map.dispose();

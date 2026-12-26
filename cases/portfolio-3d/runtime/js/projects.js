@@ -18,6 +18,8 @@ export const PROJECTS = {
     clientAlt: 'Poytara',
     video: 'assets/screen/poytara-scroll.mp4',
     videoWebm: 'assets/screen/poytara-scroll.webm',
+    phonePoster: 'assets/case-poytara/carousel/home-mobile.jpg',
+    phoneVideo: 'assets/webgl/phone/poytara-mobile-preview.mp4',
     sections: [
       {
         layout: 'left',
@@ -88,6 +90,8 @@ export const PROJECTS = {
     clientAlt: 'Maria Brasileira',
     video: 'assets/screen/maria-scroll.mp4',
     videoWebm: 'assets/screen/maria-scroll.webm',
+    phonePoster: 'assets/case-maria/carousel/home-mobile.jpg',
+    phoneVideo: 'assets/webgl/phone/maria-mobile-preview.mp4',
     sections: [
       {
         layout: 'left',
