@@ -2,6 +2,7 @@ import { carousel } from './case-carousel.js';
 import { reveal } from './webgl-reveal.js';
 import { specsSection } from './case-specs.js';
 import { reduced } from '../lib/reduced-motion.js';
+import { assetUrl } from '../lib/asset-url.js';
 
 // Medir as linhas já compostas pelo navegador preserva a quebra da fonte
 // variável e permite refazer as máscaras quando a largura muda.
@@ -92,7 +93,7 @@ export function caseSection(root, project, adapter, layer) {
   if (video) {
     video.setAttribute('aria-label',project.sections[0].alt);
     if (project.videoWebm && !video.canPlayType('video/mp4')) {
-      video.src = new URL(project.videoWebm.split('/').at(-1),video.src);
+      video.src = assetUrl(project.videoWebm);
     }
     let manualPause = false;
     function update() {

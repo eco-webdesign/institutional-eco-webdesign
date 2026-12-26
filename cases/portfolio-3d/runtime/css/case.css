@@ -10,7 +10,10 @@
 .case-media, .case-figure, .carousel__card { position:relative; overflow:hidden; }
 .case-block img, .case-block video, .carousel__card img { width:100%; display:block; object-fit:cover; }
 .case-block img, .case-block video { aspect-ratio:8/5; }
-[data-project="maria-brasileira"] .case-block video { aspect-ratio:4/3; }
+[data-project="maria-brasileira"] .case-block video,
+[data-project="duckbill"] .case-block video,
+[data-project="american-cookies"] .case-block video,
+[data-project="newline"] .case-block video { aspect-ratio:4/3; }
 [data-project="maria-brasileira"] .case-block--right img { aspect-ratio:5/4; }
 .case-block--wide { display:block; }
 .case-block--wide img { aspect-ratio:7/3; }

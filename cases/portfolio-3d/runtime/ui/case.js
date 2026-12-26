@@ -3,9 +3,12 @@ import { abrirLightbox } from './lightbox.js';
 
 export function montarCase(hospedeiro, projeto) {
   if (!hospedeiro) return;
-  const rotulos = projeto.id === 'maria-brasileira'
-    ? ['01 — Maria Brasileira', '02 — O projeto', '03 — Serviços']
-    : ['01 — Poytara', '02 — O projeto', '03 — Objetivo'];
+  const terceiro = projeto.sections[2]?.label || 'Objetivo';
+  const rotulos = [
+    '01 — ' + (projeto.clientAlt || projeto.sections[0]?.label || ''),
+    '02 — O projeto',
+    '03 — ' + terceiro
+  ];
   const secoes = projeto.sections.map((secao, indice) => {
     const midia = secao.video
       ? `<div class="case-media"><video crossorigin="anonymous" src="${urlArquivo(secao.video)}" poster="${urlArquivo(secao.poster || '')}" muted loop playsinline autoplay></video><button type="button" class="case-play" aria-pressed="true" aria-label="Pausar vídeo"><span class="case-play__ico" aria-hidden="true"></span></button></div>`

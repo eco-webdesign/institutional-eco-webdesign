@@ -13,5 +13,7 @@ poytara-mobile-preview.mp4 é uma demonstração animada, sem áudio, montada
 com as capturas home-mobile.jpg, catalogo-mobile.jpg e produto-betta-mobile.jpg
 do case da Poytara. maria-mobile-preview.mp4 segue o mesmo formato com
 home-mobile.jpg, servicos-mobile.jpg e unidades-mobile.jpg da Maria Brasileira.
-As capturas e a montagem não são parte do modelo CC0.
+duckbill-mobile-preview.mp4, american-cookies-mobile-preview.mp4 e
+newline-mobile-preview.mp4 seguem o mesmo formato com capturas mobile
+de cada case. As capturas e a montagem não são parte do modelo CC0.
 Consultar NOTICE.md e LICENCAS.md do projeto.

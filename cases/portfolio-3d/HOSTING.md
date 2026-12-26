@@ -14,6 +14,7 @@ python3 -m http.server 8092
 
 - `/` e `/poytara/` abrem a Poytara
 - `/maria-brasileira/` abre a Maria Brasileira
+- No Interago, as rotas públicas são `/vitrine-de-projetos/<case>`
 
 ## Caminhos para o GitHub, quando a publicação for autorizada
 
@@ -23,7 +24,7 @@ Repositório previsto: `eco-webdesign/institutional-eco-webdesign`
 
 - A entrada pública `runtime/js/boot.js` carrega `runtime/js/main.js`.
 - `runtime/css/portfolio.css` reúne `style.css` e `case.css`.
-- `runtime/js/projects.js` contém os dois cases. `effects.js` define a paleta e o enquadramento.
+- `runtime/js/projects.js` contém os cinco cases. `effects.js` define a paleta e o enquadramento.
 - `runtime/js/engine/` reúne cena, câmera, notebook, terreno, partículas e pós-processamento.
 - `runtime/js/gl/`, `runtime/js/shaders/` e `runtime/js/lib/` implementam a camada gráfica.
 - `runtime/js/ui/` integra a navegação e usa também `runtime/ui/` e `runtime/lib/` da Eco.
@@ -43,7 +44,7 @@ Para abrir pela raiz, use os dois estilos `css/style.css` e `css/case.css`, o me
 - `/?lite` reduz pixels, grade e partículas e desliga o bloom e a camada WebGL de imagens.
 - `/?stats` exibe as métricas de renderização. `/?gyro` oferece inclinação em dispositivos compatíveis mediante ação do visitante.
 - O navegador sem WebGL2 recebe imagem do case e navegação em HTML. A preferência de movimento reduzido interrompe a animação contínua.
-- A roda para cima no início da Maria retorna à ficha técnica da Poytara. O fim da Poytara abre a Maria. Os botões do cabeçalho permitem ir direto ao outro projeto.
+- A ordem dos cases é Poytara, Maria Brasileira, Duckbill, American Cookies e Newline. O fim de um case abre o seguinte. Newline é o último. A roda para cima no início de um case volta à ficha do anterior.
 
 ## Carga pelas páginas do Interago
 
@@ -63,7 +64,7 @@ A página do Interago deve definir a base pública dos arquivos e carregar o mó
 <script type="module" src="https://SEU-HOST/runtime/js/boot.js"></script>
 ```
 
-`SEU-HOST` aponta para a tag fixa no jsDelivr. As URLs de projeto no Interago são `/vitrine-de-projetos/poytara` e `/vitrine-de-projetos/maria-brasileira`. A LP `/maria-brasileira` permanece independente.
+`SEU-HOST` aponta para a tag fixa no jsDelivr. As URLs de projeto no Interago são `/vitrine-de-projetos/poytara`, `/vitrine-de-projetos/maria-brasileira`, `/vitrine-de-projetos/duckbill`, `/vitrine-de-projetos/american-cookies` e `/vitrine-de-projetos/newline`. A LP `/maria-brasileira` permanece independente.
 
 Além dos módulos, mantenha a estrutura HTML dos exemplos locais, inclusive os atributos `data-*`, os contêineres da cena e a área dos cases. `window.ECO_ASSET_BASE` tem precedência sobre a meta. Para outra origem, configure CORS para módulos, fontes, vídeos, texturas, GLB, JSON e GLSL. Preserve os tipos MIME dos módulos JavaScript. Valide o host real antes da publicação.
 

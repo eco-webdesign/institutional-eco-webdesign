@@ -15,6 +15,7 @@
   font-family: "Reddit Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+[data-logo-plain] .site-brand [data-client-logo],
 [data-project="maria-brasileira"] .is-rock-scene .site-brand [data-client-logo],
 .eco-preview .is-rock-scene .site-brand [data-client-logo] { filter:none; }
 * { box-sizing: border-box; }
@@ -75,7 +76,8 @@ html:has(dialog[open]), html.eco-changing { overflow: hidden; }
 .eco-kicker::before { content: ""; display: inline-block; vertical-align: middle; height: 1px; width: 38px; margin-right: 16px; background: currentColor; }
 .eco-title { margin: 0; font-size: min(9.6vw,18vh); font-weight: 450; letter-spacing: -.059em; line-height: .98; }
 .eco-title::after { margin-left: .035em; content: "."; color: var(--accent); }
-[data-project="maria-brasileira"] .eco-title { width: 39vw; font-size: min(8.3vw,15vh); line-height: .93; }
+[data-project="maria-brasileira"] .eco-title,
+[data-title-compact] .eco-title { width: 39vw; font-size: min(8.3vw,15vh); line-height: .93; }
 .hero__words {
   display: flex; justify-content: space-between; align-items: baseline; list-style: none;
   position: absolute; left: var(--edge); right: var(--edge); bottom: 14vh;
@@ -111,8 +113,9 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
   .eco-actions .open-credits { display: none; }
   .eco-copy { top: 15%; transform: none; }
   .eco-kicker { font-size: 9px; margin-bottom: 12px; }
-  .eco-title, [data-project="maria-brasileira"] .eco-title { width: auto; font-size: min(16vw,10vh); }
-  [data-project="maria-brasileira"] .eco-title { font-size: min(11vw,8vh); }
+  .eco-title, [data-project="maria-brasileira"] .eco-title, [data-title-compact] .eco-title { width: auto; font-size: min(16vw,10vh); }
+  [data-project="maria-brasileira"] .eco-title,
+  [data-title-compact] .eco-title { font-size: min(11vw,8vh); }
   .hero-canvas::after { background: linear-gradient(0deg,#020d19f5,transparent 39%,transparent 64%,#00071b88); }
   .hero__words { display: grid; grid-template-columns: .95fr 1.05fr; align-items: start; gap: 10px 16px; bottom: 11svh; font-size: clamp(12px,2.9vw,16px); padding-bottom: 2vh; }
   .hero__word:not(:first-child)::before { display:none; }
@@ -150,7 +153,8 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
 }
 @media(min-aspect-ratio:1.2) and (max-width:760px) {
   .eco-title { font-size: 9vw; }
-  [data-project="maria-brasileira"] .eco-title { width: 36vw; font-size: 7.6vw; }
+  [data-project="maria-brasileira"] .eco-title,
+  [data-title-compact] .eco-title { width: 36vw; font-size: 7.6vw; }
 }
 
 /* Cena de abertura da Poytara */

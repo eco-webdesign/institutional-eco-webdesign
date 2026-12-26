@@ -1,4 +1,4 @@
-import { PROJECTS, projectIdFromPath, nextProjectId, prevProjectId } from './projects.js';
+import { PROJECTS, PROJECT_ORDER, projectIdFromPath, nextProjectId, prevProjectId, projectIndex } from './projects.js';
 import { tween } from './engine/tween.js';
 import { clock } from './engine/clock.js';
 import { hero } from './engine/hero.js';
@@ -108,7 +108,11 @@ async function start() {
     heading.aplicarProjeto(project);
     revealBrand(brand,!continuous && project.id !== 'poytara' && motion());
     title.textContent = project.clientAlt;
-    $('.eco-kicker').textContent = project.id === 'poytara' ? '01 / 02   ·   Projeto digital' : '02 / 02   ·   Projeto digital';
+    html.toggleAttribute('data-logo-plain', Boolean(project.logoPlain));
+    html.toggleAttribute('data-title-compact', Boolean(project.titleCompact));
+    const n = String(projectIndex(project.id) + 1).padStart(2, '0');
+    const total = String(PROJECT_ORDER.length).padStart(2, '0');
+    $('.eco-kicker').textContent = n + ' / ' + total + '   ·   Projeto digital';
     const next = nextProjectId(project.id);
     tail.dataset.next = next || '';
     const other = PROJECTS[next || prevProjectId(project.id)];

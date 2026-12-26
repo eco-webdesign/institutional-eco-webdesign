@@ -1,6 +1,9 @@
 /** Conteúdo dos projetos. Só ativos já publicados no portfólio. */
 
-export const PROJECT_ORDER = ['poytara', 'maria-brasileira'];
+const MARIA_MC = 'https://cdn-app.interago.com.br/img/jpg/w_0_h_0_q_8/792/mc/cases/maria-brasileira/case-3d/';
+const MC_FILE = 'https://cdn-app.interago.com.br/file/792/mc/cases/';
+
+export const PROJECT_ORDER = ['poytara', 'maria-brasileira', 'duckbill', 'american-cookies', 'newline'];
 
 export const PROJECTS = {
   poytara: {
@@ -88,22 +91,24 @@ export const PROJECTS = {
     ],
     clientLogo: 'assets/brand/maria-brasileira-logo-white.svg',
     clientAlt: 'Maria Brasileira',
+    logoPlain: true,
+    titleCompact: true,
     video: 'assets/screen/maria-scroll.mp4',
     videoWebm: 'assets/screen/maria-scroll.webm',
-    phonePoster: 'assets/case-maria/carousel/home-mobile.jpg',
+    phonePoster: MARIA_MC + 'home-mobile',
     phoneVideo: 'assets/webgl/phone/maria-mobile-preview.mp4',
     sections: [
       {
         layout: 'left',
         video: 'assets/screen/maria-scroll.mp4',
-        poster: 'assets/case-maria/maria-home.jpg',
+        poster: MARIA_MC + 'maria-home',
         alt: 'Navegação pelo site da Maria Brasileira',
         label: 'Maria Brasileira',
         title: 'A Maria Brasileira é a maior rede de limpeza residencial e empresarial do Brasil, com mais de 500 unidades presentes em todos os estados e mais de 1 milhão de atendimentos por ano, unindo praticidade, profissionais treinados e contratação online.'
       },
       {
         layout: 'right',
-        image: 'assets/case-maria/maria-home.jpg',
+        image: MARIA_MC + 'maria-home',
         alt: 'Página inicial do site da Maria Brasileira',
         label: 'O projeto',
         meta: [
@@ -126,30 +131,30 @@ export const PROJECTS = {
       },
       {
         layout: 'wide',
-        image: 'assets/case-maria/maria-unidades.jpg',
+        image: MARIA_MC + 'maria-unidades',
         alt: 'Busca de unidades e contratação online no site da Maria Brasileira',
-        label: 'Objetivo',
+        label: 'Serviços',
         title: 'Conectar clientes à unidade mais próxima e simplificar a contratação online',
         text: 'O principal objetivo no webdesign da Maria Brasileira foi organizar o portfólio completo de serviços e transformar a busca em contratação rápida, conectando cada cliente à unidade mais próxima por geolocalização, CEP ou cidade em uma navegação leve e confiável.'
       }
     ],
     carousel: [
-      ['assets/case-maria/carousel/home-desktop.jpg', 'Home'],
-      ['assets/case-maria/carousel/servicos-desktop.jpg', 'Serviços'],
-      ['assets/case-maria/carousel/unidades-desktop.jpg', 'Unidades'],
-      ['assets/case-maria/carousel/home-mobile.jpg', 'Home'],
-      ['assets/case-maria/carousel/servicos-mobile.jpg', 'Serviços'],
-      ['assets/case-maria/carousel/limpeza-residencial-desktop.jpg', 'Limpeza Residencial'],
-      ['assets/case-maria/carousel/unidades-mobile.jpg', 'Unidades'],
-      ['assets/case-maria/carousel/sobre-nos-mobile.jpg', 'Sobre Nós'],
-      ['assets/case-maria/carousel/limpeza-empresarial-desktop.jpg', 'Limpeza Empresarial'],
-      ['assets/case-maria/carousel/passadoria-desktop.jpg', 'Passadoria'],
-      ['assets/case-maria/carousel/limpeza-residencial-mobile.jpg', 'Limpeza Residencial'],
-      ['assets/case-maria/carousel/limpeza-empresarial-mobile.jpg', 'Limpeza Empresarial'],
-      ['assets/case-maria/carousel/sobre-nos-desktop.jpg', 'Sobre Nós'],
-      ['assets/case-maria/carousel/passadoria-mobile.jpg', 'Passadoria'],
-      ['assets/case-maria/carousel/seja-profissional-mobile.jpg', 'Seja Profissional'],
-      ['assets/case-maria/carousel/seja-profissional-desktop.jpg', 'Seja Profissional']
+      [MARIA_MC + 'home-desktop', 'Home'],
+      [MARIA_MC + 'servicos-desktop', 'Serviços'],
+      [MARIA_MC + 'unidades-desktop', 'Unidades'],
+      [MARIA_MC + 'home-mobile', 'Home'],
+      [MARIA_MC + 'servicos-mobile', 'Serviços'],
+      [MARIA_MC + 'limpeza-residencial-desktop', 'Limpeza Residencial'],
+      [MARIA_MC + 'unidades-mobile', 'Unidades'],
+      [MARIA_MC + 'sobre-nos-mobile', 'Sobre Nós'],
+      [MARIA_MC + 'limpeza-empresarial-desktop', 'Limpeza Empresarial'],
+      [MARIA_MC + 'passadoria-desktop', 'Passadoria'],
+      [MARIA_MC + 'limpeza-residencial-mobile', 'Limpeza Residencial'],
+      [MARIA_MC + 'limpeza-empresarial-mobile', 'Limpeza Empresarial'],
+      [MARIA_MC + 'sobre-nos-desktop', 'Sobre Nós'],
+      [MARIA_MC + 'passadoria-mobile', 'Passadoria'],
+      [MARIA_MC + 'seja-profissional-mobile', 'Seja Profissional'],
+      [MARIA_MC + 'seja-profissional-desktop', 'Seja Profissional']
     ],
     specs: [
       {
@@ -169,13 +174,270 @@ export const PROJECTS = {
         items: ['Smooth Scroll', 'ScrollTrigger & AOS', 'Carrosseis', 'Geolocalização & Checkout Online']
       }
     ]
+  },
+  duckbill: {
+    id: 'duckbill',
+    landscape: 'basalt',
+    path: '/vitrine-de-projetos/duckbill',
+    title: 'Eco Webdesign | Duckbill',
+    words: [
+      '[CONFIRMAR]',
+      'Website personalizado',
+      'Cardápio e unidades',
+      'Awwwards Nominee'
+    ],
+    clientLogo: 'assets/brand/duckbill-logo-white.svg',
+    clientAlt: 'Duckbill',
+    logoPlain: true,
+    video: MC_FILE + 'duckbill/duckbill-navegacao.mp4',
+    videoWebm: MC_FILE + 'duckbill/duckbill-navegacao.webm',
+    phonePoster: 'assets/case-duckbill/carousel/home-mobile.jpg',
+    phoneVideo: 'assets/webgl/phone/duckbill-mobile-preview.mp4',
+    sections: [
+      {
+        layout: 'left',
+        video: MC_FILE + 'duckbill/duckbill-navegacao.mp4',
+        poster: 'assets/case-duckbill/duckbill-home.jpg',
+        alt: 'Navegação pelo site da Duckbill Cookies e Cafés',
+        label: 'Duckbill',
+        title: 'A Duckbill Cookies e Cafés apresenta a Casa do Melhor Cookie do Brasil, com cardápio de produtos, caminho até as unidades e a apresentação da franquia.'
+      },
+      {
+        layout: 'right',
+        image: 'assets/case-duckbill/duckbill-home.jpg',
+        alt: 'Página inicial do site da Duckbill',
+        label: 'O projeto',
+        meta: [
+          ['Data', '[CONFIRMAR]'],
+          ['Cliente', 'Duckbill Franchising Ltda.'],
+          ['Serviços', ['Website personalizado']],
+          ['Tempo de desenvolvimento', '[CONFIRMAR]'],
+          ['Link', 'duckbillcookies.com.br', 'https://www.duckbillcookies.com.br/']
+        ]
+      },
+      {
+        layout: 'wide',
+        image: 'assets/case-duckbill/duckbill-destaque.jpg',
+        alt: 'Catálogo de produtos do site da Duckbill',
+        label: 'Objetivo',
+        title: 'Levar o cardápio e as unidades para cada tela',
+        text: 'O webdesign da Duckbill apresenta o cardápio de produtos e oferece o caminho até as unidades. O case anterior também registra o reconhecimento Awwwards Nominee.'
+      }
+    ],
+    carousel: [
+      ['assets/case-duckbill/carousel/home-desktop.jpg', 'Home'],
+      ['assets/case-duckbill/carousel/produtos-desktop.jpg', 'Produtos'],
+      ['assets/case-duckbill/carousel/cookie-pistache-desktop.jpg', 'Cookie Pistache'],
+      ['assets/case-duckbill/carousel/home-mobile.jpg', 'Home'],
+      ['assets/case-duckbill/carousel/produtos-mobile.jpg', 'Produtos'],
+      ['assets/case-duckbill/carousel/cookie-ao-leite-desktop.jpg', 'Cookie ao Leite'],
+      ['assets/case-duckbill/carousel/unidades-mobile.jpg', 'Unidades'],
+      ['assets/case-duckbill/carousel/cookie-pistache-mobile.jpg', 'Cookie Pistache'],
+      ['assets/case-duckbill/carousel/unidades-desktop.jpg', 'Unidades'],
+      ['assets/case-duckbill/carousel/fale-conosco-desktop.jpg', 'Fale Conosco'],
+      ['assets/case-duckbill/carousel/cookie-ao-leite-mobile.jpg', 'Cookie ao Leite'],
+      ['assets/case-duckbill/carousel/cookie-ovomaltine-mobile.jpg', 'Cookie Ovomaltine'],
+      ['assets/case-duckbill/carousel/trabalhe-conosco-desktop.jpg', 'Trabalhe Conosco'],
+      ['assets/case-duckbill/carousel/fale-conosco-mobile.jpg', 'Fale Conosco'],
+      ['assets/case-duckbill/carousel/trabalhe-conosco-mobile.jpg', 'Trabalhe Conosco'],
+      ['assets/case-duckbill/carousel/cookie-ovomaltine-desktop.jpg', 'Cookie Ovomaltine']
+    ],
+    specs: [
+      {
+        title: '03 Cores',
+        colors: [
+          ['#DE313B', 'Primária'],
+          ['#171717', 'Secundária'],
+          ['#f0e5dc', 'Apoio']
+        ]
+      },
+      {
+        title: 'Tipografia',
+        items: ['Cabeçalhos - Monstro / Abuget', 'Parágrafos - Lato']
+      },
+      {
+        title: 'Animações e Conceitos',
+        items: ['Smooth Scroll', 'ScrollTrigger & GSAP', 'Flickity', 'Lenis']
+      }
+    ]
+  },
+  'american-cookies': {
+    id: 'american-cookies',
+    landscape: 'basalt',
+    path: '/vitrine-de-projetos/american-cookies',
+    title: 'Eco Webdesign | American Cookies',
+    words: [
+      '[CONFIRMAR]',
+      'Website personalizado',
+      'Cardápio e unidades',
+      'Expansão da franquia'
+    ],
+    clientLogo: 'assets/brand/american-cookies-logo.png',
+    clientAlt: 'American Cookies',
+    logoPlain: true,
+    titleCompact: true,
+    video: MC_FILE + 'american-cookies/american-cookies-navegacao.mp4',
+    videoWebm: MC_FILE + 'american-cookies/american-cookies-navegacao.webm',
+    phonePoster: 'assets/case-american-cookies/carousel/home-mobile.jpg',
+    phoneVideo: 'assets/webgl/phone/american-cookies-mobile-preview.mp4',
+    sections: [
+      {
+        layout: 'left',
+        video: MC_FILE + 'american-cookies/american-cookies-navegacao.mp4',
+        poster: 'assets/case-american-cookies/american-cookies-home.jpg',
+        alt: 'Navegação pelo site da American Cookies',
+        label: 'American Cookies',
+        title: 'A American Cookies é uma franquia de cookies artesanais, cafés e bebidas. O site institucional apoia a expansão da marca e a captação de novos franqueados.'
+      },
+      {
+        layout: 'right',
+        image: 'assets/case-american-cookies/american-cookies-home.jpg',
+        alt: 'Página inicial do site da American Cookies',
+        label: 'O projeto',
+        meta: [
+          ['Data', '[CONFIRMAR]'],
+          ['Cliente', 'American Cookies'],
+          ['Serviços', ['Website personalizado']],
+          ['Tempo de desenvolvimento', '[CONFIRMAR]'],
+          ['Link', 'americancookiesbrasil.com.br', 'https://www.americancookiesbrasil.com.br/']
+        ]
+      },
+      {
+        layout: 'wide',
+        image: 'assets/case-american-cookies/american-cookies-destaque.jpg',
+        alt: 'Cardápio de produtos do site da American Cookies',
+        label: 'Objetivo',
+        title: 'Mostrar o cardápio, a unidade próxima e o convite para franquear',
+        text: 'O site apresenta cookies clássicos e recheados, shakes e cafés, ajuda o visitante a encontrar uma unidade e convida a investir na franquia.'
+      }
+    ],
+    carousel: [
+      ['assets/case-american-cookies/carousel/home-desktop.jpg', 'Home'],
+      ['assets/case-american-cookies/carousel/produtos-desktop.jpg', 'Produtos'],
+      ['assets/case-american-cookies/carousel/cookies-desktop.jpg', 'Cookies clássicos'],
+      ['assets/case-american-cookies/carousel/home-mobile.jpg', 'Home'],
+      ['assets/case-american-cookies/carousel/produtos-mobile.jpg', 'Produtos'],
+      ['assets/case-american-cookies/carousel/american-cookie-desktop.jpg', 'American Cookie'],
+      ['assets/case-american-cookies/carousel/unidades-mobile.jpg', 'Unidades'],
+      ['assets/case-american-cookies/carousel/quem-somos-mobile.jpg', 'Nossa História'],
+      ['assets/case-american-cookies/carousel/unidades-desktop.jpg', 'Unidades'],
+      ['assets/case-american-cookies/carousel/seja-franqueado-desktop.jpg', 'Seja Franqueado'],
+      ['assets/case-american-cookies/carousel/cookies-mobile.jpg', 'Cookies clássicos'],
+      ['assets/case-american-cookies/carousel/american-cookie-mobile.jpg', 'American Cookie'],
+      ['assets/case-american-cookies/carousel/quem-somos-desktop.jpg', 'Nossa História'],
+      ['assets/case-american-cookies/carousel/contato-mobile.jpg', 'Contato'],
+      ['assets/case-american-cookies/carousel/seja-franqueado-mobile.jpg', 'Seja Franqueado'],
+      ['assets/case-american-cookies/carousel/contato-desktop.jpg', 'Contato']
+    ],
+    specs: [
+      {
+        title: '05 Cores',
+        colors: [
+          ['#1f40a0', 'Primária'],
+          ['#d7282f', 'Secundária'],
+          ['#3897f1', 'Apoio'],
+          ['#15346b', 'Texto'],
+          ['#ffd166', 'Destaque']
+        ]
+      },
+      {
+        title: 'Tipografia',
+        items: ['Cabeçalhos - Patua One / Bloc W01', 'Apoio - Ballet', 'Parágrafos - Alright Sans / Raleway']
+      },
+      {
+        title: 'Animações e Conceitos',
+        items: ['Smooth Scroll', 'ScrollTrigger, GSAP & AOS', 'Flickity', 'Lenis']
+      }
+    ]
+  },
+  newline: {
+    id: 'newline',
+    landscape: 'basalt',
+    path: '/vitrine-de-projetos/newline',
+    title: 'Eco Webdesign | Newline',
+    words: [
+      '[CONFIRMAR]',
+      'Site institucional',
+      'Catálogo de produtos',
+      'Onde encontrar'
+    ],
+    clientLogo: 'assets/brand/newline-logo-header.png',
+    clientAlt: 'Newline',
+    logoPlain: true,
+    video: MC_FILE + 'newline/newline-navegacao.mp4',
+    videoWebm: MC_FILE + 'newline/newline-navegacao.webm',
+    phonePoster: 'assets/case-newline/carousel/home-mobile.jpg',
+    phoneVideo: 'assets/webgl/phone/newline-mobile-preview.mp4',
+    sections: [
+      {
+        layout: 'left',
+        video: MC_FILE + 'newline/newline-navegacao.mp4',
+        poster: 'assets/case-newline/newline-home.jpg',
+        alt: 'Navegação pelo site da Newline Iluminação',
+        label: 'Newline',
+        title: 'A Newline Iluminação trabalha design exclusivo e inovação em luzes. O site institucional apresenta o catálogo, as linhas de produto e o caminho para encontrar a marca.'
+      },
+      {
+        layout: 'right',
+        image: 'assets/case-newline/newline-home.jpg',
+        alt: 'Página inicial do site da Newline Iluminação',
+        label: 'O projeto',
+        meta: [
+          ['Data', '[CONFIRMAR]'],
+          ['Cliente', 'Newline Iluminação'],
+          ['Serviços', ['Site institucional', 'Landing pages']],
+          ['Tempo de desenvolvimento', '[CONFIRMAR]'],
+          ['Link', 'newline.ind.br', 'https://newline.ind.br/']
+        ]
+      },
+      {
+        layout: 'wide',
+        image: 'assets/case-newline/newline-destaque.jpg',
+        alt: 'Catálogo de produtos do site da Newline Iluminação',
+        label: 'Objetivo',
+        title: 'Organizar o catálogo e as linhas de produto em uma navegação clara',
+        text: 'O site publicado em newline.ind.br reúne a apresentação institucional, o catálogo com centenas de produtos e páginas de linhas como sistemas e lançamentos. Landing pages citadas no case anterior ficam em [CONFIRMAR] quando o endereço atual não estiver neste pacote.'
+      }
+    ],
+    carousel: [
+      ['assets/case-newline/carousel/home-desktop.jpg', 'Home'],
+      ['assets/case-newline/carousel/produtos-desktop.jpg', 'Produtos'],
+      ['assets/case-newline/carousel/sistemas-desktop.jpg', 'Sistemas'],
+      ['assets/case-newline/carousel/home-mobile.jpg', 'Home'],
+      ['assets/case-newline/carousel/produtos-mobile.jpg', 'Produtos'],
+      ['assets/case-newline/carousel/produto-lisse-desktop.jpg', 'Pendente Lisse'],
+      ['assets/case-newline/carousel/quem-somos-mobile.jpg', 'Quem Somos'],
+      ['assets/case-newline/carousel/downloads-mobile.jpg', 'Downloads'],
+      ['assets/case-newline/carousel/quem-somos-desktop.jpg', 'Quem Somos'],
+      ['assets/case-newline/carousel/onde-encontrar-desktop.jpg', 'Onde Encontrar'],
+      ['assets/case-newline/carousel/produto-lisse-mobile.jpg', 'Pendente Lisse'],
+      ['assets/case-newline/carousel/sistemas-mobile.jpg', 'Sistemas'],
+      ['assets/case-newline/carousel/downloads-desktop.jpg', 'Downloads'],
+      ['assets/case-newline/carousel/contato-mobile.jpg', 'Contato'],
+      ['assets/case-newline/carousel/onde-encontrar-mobile.jpg', 'Onde Encontrar'],
+      ['assets/case-newline/carousel/contato-desktop.jpg', 'Contato']
+    ],
+    specs: [
+      {
+        title: '02 Cores',
+        colors: [
+          ['#f6c65b', 'Primária'],
+          ['#242020', 'Secundária']
+        ]
+      },
+      {
+        title: 'Tipografia',
+        items: ['Cabeçalhos - Montserrat', 'Parágrafos - Montserrat']
+      },
+      {
+        title: 'Animações e Conceitos',
+        items: ['Smooth Scroll', 'ScrollTrigger, GSAP & AOS', 'Flickity', 'Lenis']
+      }
+    ]
   }
 };
 
-const INTERAGO_PATHS = {
-  poytara: '/vitrine-de-projetos/poytara',
-  'maria-brasileira': '/vitrine-de-projetos/maria-brasileira'
-};
+const INTERAGO_PATHS = Object.fromEntries(PROJECT_ORDER.map(id => [id, PROJECTS[id].path]));
 
 function normalizePath(pathname) {
   return String(pathname || '/').replace(/\/+$/, '') || '/';
@@ -184,13 +446,15 @@ function normalizePath(pathname) {
 function hintedProject() {
   if (typeof document === 'undefined') return null;
   const hinted = document.documentElement.getAttribute('data-project');
-  return hinted === 'maria-brasileira' || hinted === 'poytara' ? hinted : null;
+  return PROJECT_ORDER.includes(hinted) ? hinted : null;
 }
 
 export function isPortfolioPath(pathname = (typeof location === 'undefined' ? '/' : location.pathname)) {
   const path = normalizePath(pathname);
-  return path === INTERAGO_PATHS.poytara || path === INTERAGO_PATHS['maria-brasileira']
-    || path.endsWith(INTERAGO_PATHS.poytara) || path.endsWith(INTERAGO_PATHS['maria-brasileira']);
+  return PROJECT_ORDER.some(id => {
+    const route = INTERAGO_PATHS[id];
+    return path === route || path.endsWith(route);
+  });
 }
 
 export function projectPath(id) {
@@ -200,10 +464,11 @@ export function projectPath(id) {
 
 export function projectIdFromPath(pathname = location.pathname) {
   const path = normalizePath(pathname);
-  if (path === INTERAGO_PATHS['maria-brasileira'] || path.endsWith(INTERAGO_PATHS['maria-brasileira'])) {
-    return 'maria-brasileira';
+  const ranked = [...PROJECT_ORDER].sort((a, b) => INTERAGO_PATHS[b].length - INTERAGO_PATHS[a].length);
+  for (const id of ranked) {
+    const route = INTERAGO_PATHS[id];
+    if (path === route || path.endsWith(route)) return id;
   }
-  if (path === INTERAGO_PATHS.poytara || path.endsWith(INTERAGO_PATHS.poytara)) return 'poytara';
   const hinted = hintedProject();
   if (hinted) return hinted;
   return 'poytara';
@@ -217,4 +482,8 @@ export function nextProjectId(id) {
 export function prevProjectId(id) {
   const i = PROJECT_ORDER.indexOf(id);
   return i > 0 ? PROJECT_ORDER[i - 1] : null;
+}
+
+export function projectIndex(id) {
+  return PROJECT_ORDER.indexOf(id);
 }
