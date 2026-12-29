@@ -17,7 +17,7 @@ export function routes(apply, cover, signal) {
     return document.querySelector('[data-case]').getBoundingClientRect().bottom+scrollY-innerHeight;
   }
   let placement;
-  function commit(next, end, continuous = false) {
+  function commit(next, end, continuous = false, lockAdvance = false) {
     cancelAnimationFrame(placement);
     goTo(0,true);
     id = next;
@@ -29,8 +29,8 @@ export function routes(apply, cover, signal) {
     document.querySelector(end ? '[data-case]' : '.hero')?.focus({ preventScroll:true });
     announce('projeto',PROJECTS[id]);
     readyAt = performance.now()+650;
-    holdUntilLeaveEnd = true;
-    userArmed = false;
+    holdUntilLeaveEnd = lockAdvance;
+    userArmed = !lockAdvance;
   }
   async function swap(next, end = false, continuous = false) {
     if (!next || next === id || !active || transaction || modal()) return;
@@ -42,7 +42,7 @@ export function routes(apply, cover, signal) {
       if (!continuous && !await cover(true,task.signal)) return;
       const dest = projectPath(next);
       if (dest) history.pushState({ project:next },'', dest.includes('?') ? dest : dest+location.search);
-      commit(next,end,continuous);
+      commit(next,end,continuous,true);
       if (!continuous) await cover(false,task.signal);
     } finally {
       if (task === transaction) {
@@ -57,7 +57,7 @@ export function routes(apply, cover, signal) {
     document.documentElement.classList.remove('eco-changing');
     document.querySelector('[data-smoke-cover]').style.opacity = '0';
     const next = projectIdFromPath();
-    if (active) commit(next,false);
+    if (active) commit(next,false,false,true);
     else id = next;
   }
   window.addEventListener('popstate',historyChanged,{ signal });
@@ -126,7 +126,7 @@ export function routes(apply, cover, signal) {
       const current = String(location.pathname || '/').replace(/\/+$/, '') || '/';
       if (path && current !== path && !path.includes('?')) history.replaceState({ project:id },'',path+location.search+location.hash);
       else if (path && path.includes('?') && location.pathname + location.search !== path) history.replaceState({ project:id },'',path);
-      commit(id,false);
+      commit(id,false,false,false);
     }
   };
 }
