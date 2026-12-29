@@ -1,6 +1,15 @@
 import { clamp, smooth } from '../lib/math.js';
 import { cubicInOut } from '../engine/easing.js';
 
+function screensInView(root, vh) {
+  const cards = root.querySelectorAll('.carousel__card');
+  for (const card of cards) {
+    const box = card.getBoundingClientRect();
+    if (box.bottom > 0 && box.top < vh && box.right > 0 && box.left < innerWidth) return true;
+  }
+  return false;
+}
+
 export function specsSection(root) {
   const scroller = root.querySelector('.specs-scroller');
   if (!scroller) return () => ({ specs:false, specProgress:0, specFade:0 });
@@ -8,13 +17,18 @@ export function specsSection(root) {
   const compact = matchMedia('(max-width:760px), (max-aspect-ratio:1.04)');
   const pieces = [...panel.children];
   const out = t => 1-(1-clamp(t))**3;
+  const hidden = { specs:false, specProgress:0, specFade:0 };
 
   return (vh,motion) => {
     const rect = scroller.getBoundingClientRect();
-    const specs = rect.top < vh && rect.bottom > 0;
-    if (!specs) return { specs:false, specProgress:0, specFade:0 };
-    // O palco começa a subir enquanto as últimas telas ainda estão saindo.
-    // A dobradiça, a câmera e o texto respondem à mesma posição, sem timers.
+    const inRange = rect.top < vh && rect.bottom > 0;
+    // Celular e ficha só entram depois que as telas do carrossel saíram.
+    // Na volta, somem antes das telas reaparecerem. Vale nos dois sentidos.
+    if (!inRange || screensInView(root, vh)) {
+      panel.style.opacity = '0';
+      pieces.forEach(piece => piece.style.setProperty('--shown','0'));
+      return hidden;
+    }
     const top = rect.top/vh;
     const specProgress = clamp(-rect.top/Math.max(1,rect.height-vh));
     const arrival = motion ? clamp((.46-top)/.706) : 1;
@@ -30,7 +44,7 @@ export function specsSection(root) {
     // No empilhado, o celular ocupa o vão abaixo dos cartões.
     const panelEnd = stacked ? clamp(panel.getBoundingClientRect().bottom/Math.max(vh,1),0,.92) : 0;
     return {
-      specs, specProgress, specFade, opening, stacked,
+      specs:true, specProgress, specFade, opening, stacked,
       specOffset: Math.max(top,0), panelEnd
     };
   };
