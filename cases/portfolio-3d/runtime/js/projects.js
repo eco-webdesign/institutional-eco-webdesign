@@ -5,6 +5,14 @@ const MC_FILE = 'https://cdn-app.interago.com.br/file/792/mc/cases/';
 
 export const PROJECT_ORDER = ['poytara', 'maria-brasileira', 'duckbill', 'american-cookies', 'newline'];
 
+export const PAGE_IDS = {
+  poytara: '10507',
+  'maria-brasileira': '10510',
+  duckbill: '10511',
+  'american-cookies': '10512',
+  newline: '10509'
+};
+
 export const PROJECTS = {
   poytara: {
     id: 'poytara',
@@ -181,7 +189,6 @@ export const PROJECTS = {
     path: '/vitrine-de-projetos/duckbill',
     title: 'Eco Webdesign | Duckbill',
     words: [
-      '[CONFIRMAR]',
       'Website personalizado',
       'Cardápio e unidades',
       'Awwwards Nominee'
@@ -221,7 +228,7 @@ export const PROJECTS = {
         alt: 'Catálogo de produtos do site da Duckbill',
         label: 'Objetivo',
         title: 'Levar o cardápio e as unidades para cada tela',
-        text: 'O webdesign da Duckbill apresenta o cardápio de produtos e oferece o caminho até as unidades. O case anterior também registra o reconhecimento Awwwards Nominee.'
+        text: 'O webdesign da Duckbill apresenta o cardápio de produtos e oferece o caminho até as unidades. O case registra o reconhecimento Awwwards Nominee.'
       }
     ],
     carousel: [
@@ -240,7 +247,9 @@ export const PROJECTS = {
       ['assets/case-duckbill/carousel/trabalhe-conosco-desktop.jpg', 'Trabalhe Conosco'],
       ['assets/case-duckbill/carousel/fale-conosco-mobile.jpg', 'Fale Conosco'],
       ['assets/case-duckbill/carousel/trabalhe-conosco-mobile.jpg', 'Trabalhe Conosco'],
-      ['assets/case-duckbill/carousel/cookie-ovomaltine-desktop.jpg', 'Cookie Ovomaltine']
+      ['assets/case-duckbill/carousel/cookie-ovomaltine-desktop.jpg', 'Cookie Ovomaltine'],
+      ['assets/case-duckbill/carousel/cookie-duo-desktop.jpg', 'Cookie Duo'],
+      ['assets/case-duckbill/carousel/cookie-duo-mobile.jpg', 'Cookie Duo']
     ],
     specs: [
       {
@@ -267,7 +276,6 @@ export const PROJECTS = {
     path: '/vitrine-de-projetos/american-cookies',
     title: 'Eco Webdesign | American Cookies',
     words: [
-      '[CONFIRMAR]',
       'Website personalizado',
       'Cardápio e unidades',
       'Expansão da franquia'
@@ -356,7 +364,6 @@ export const PROJECTS = {
     path: '/vitrine-de-projetos/newline',
     title: 'Eco Webdesign | Newline',
     words: [
-      '[CONFIRMAR]',
       'Site institucional',
       'Catálogo de produtos',
       'Onde encontrar'
@@ -396,7 +403,7 @@ export const PROJECTS = {
         alt: 'Catálogo de produtos do site da Newline Iluminação',
         label: 'Objetivo',
         title: 'Organizar o catálogo e as linhas de produto em uma navegação clara',
-        text: 'O site publicado em newline.ind.br reúne a apresentação institucional, o catálogo com centenas de produtos e páginas de linhas como sistemas e lançamentos. Landing pages citadas no case anterior ficam em [CONFIRMAR] quando o endereço atual não estiver neste pacote.'
+        text: 'O site publicado em newline.ind.br reúne a apresentação institucional, o catálogo com centenas de produtos e páginas de linhas como sistemas e lançamentos.'
       }
     ],
     carousel: [
@@ -449,8 +456,20 @@ function hintedProject() {
   return PROJECT_ORDER.includes(hinted) ? hinted : null;
 }
 
+function previewHost(pathname = (typeof location === 'undefined' ? '/' : location.pathname)) {
+  const path = normalizePath(pathname);
+  return path === '/App/Render' || path.endsWith('/App/Render');
+}
+
+function projectIdFromPreview() {
+  if (typeof location === 'undefined') return null;
+  const pageId = new URLSearchParams(location.search).get('p');
+  return PROJECT_ORDER.find(id => PAGE_IDS[id] === pageId) || null;
+}
+
 export function isPortfolioPath(pathname = (typeof location === 'undefined' ? '/' : location.pathname)) {
   const path = normalizePath(pathname);
+  if (previewHost(path)) return true;
   return PROJECT_ORDER.some(id => {
     const route = INTERAGO_PATHS[id];
     return path === route || path.endsWith(route);
@@ -459,6 +478,12 @@ export function isPortfolioPath(pathname = (typeof location === 'undefined' ? '/
 
 export function projectPath(id) {
   if (typeof location !== 'undefined' && !isPortfolioPath(location.pathname)) return null;
+  if (typeof location !== 'undefined' && previewHost(location.pathname)) {
+    const params = new URLSearchParams(location.search);
+    params.set('p', PAGE_IDS[id] || PAGE_IDS.poytara);
+    const query = params.toString();
+    return location.pathname + (query ? '?' + query : '') + location.hash;
+  }
   return INTERAGO_PATHS[id] || INTERAGO_PATHS.poytara;
 }
 
@@ -468,6 +493,10 @@ export function projectIdFromPath(pathname = location.pathname) {
   for (const id of ranked) {
     const route = INTERAGO_PATHS[id];
     if (path === route || path.endsWith(route)) return id;
+  }
+  if (previewHost(path)) {
+    const fromPage = projectIdFromPreview();
+    if (fromPage) return fromPage;
   }
   const hinted = hintedProject();
   if (hinted) return hinted;

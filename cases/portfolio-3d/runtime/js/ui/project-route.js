@@ -6,6 +6,7 @@ export function routes(apply, cover, signal) {
   const html = document.documentElement;
   history.scrollRestoration = 'manual';
   let id = projectIdFromPath(), transaction, active = false, readyAt = 0;
+  let holdUntilLeaveEnd = false, userArmed = true;
   const modal = () => !!document.querySelector('dialog[open]');
   const canMove = () => active && !transaction && !modal() && performance.now() > readyAt;
   function landing(end) {
@@ -28,6 +29,8 @@ export function routes(apply, cover, signal) {
     document.querySelector(end ? '[data-case]' : '.hero')?.focus({ preventScroll:true });
     announce('projeto',PROJECTS[id]);
     readyAt = performance.now()+650;
+    holdUntilLeaveEnd = true;
+    userArmed = false;
   }
   async function swap(next, end = false, continuous = false) {
     if (!next || next === id || !active || transaction || modal()) return;
@@ -38,7 +41,7 @@ export function routes(apply, cover, signal) {
       goTo(scrollY,true);
       if (!continuous && !await cover(true,task.signal)) return;
       const dest = projectPath(next);
-      if (dest) history.pushState({ project:next },'',dest+location.search);
+      if (dest) history.pushState({ project:next },'', dest.includes('?') ? dest : dest+location.search);
       commit(next,end,continuous);
       if (!continuous) await cover(false,task.signal);
     } finally {
@@ -68,23 +71,30 @@ export function routes(apply, cover, signal) {
     height = innerHeight;
     lastY = scrollY;
     resizedAt = performance.now();
+    userArmed = false;
   }
+  function armUser() { userArmed = true; }
   function advance() {
+    if (holdUntilLeaveEnd && atEnd()) return;
+    if (!userArmed) return;
     if (canMove() && atEnd()) swap(nextProjectId(id),false,html.classList.contains('eco-preview'));
   }
   window.addEventListener('resize',resize,{passive:true,signal});
   window.addEventListener('scroll',() => {
     if (innerWidth!==width || innerHeight!==height) return resize();
+    if (!atEnd()) holdUntilLeaveEnd = false;
     const down = scrollY>lastY;
     lastY = scrollY;
-    if (down && performance.now()-resizedAt>180) advance();
+    if (down && userArmed && performance.now()-resizedAt>180) advance();
   },{ passive:true, signal });
   window.addEventListener('keydown',event => {
     if (event.defaultPrevented || modal() || event.ctrlKey || event.metaKey || event.altKey) return;
+    armUser();
     if (['End','ArrowDown','PageDown'].includes(event.key)) advance();
   },{signal});
   window.addEventListener('wheel',event => {
     if (event.ctrlKey || modal()) return;
+    armUser();
     if (transaction) { event.preventDefault(); return; }
     if (event.deltaY>0 && atEnd() && nextProjectId(id)) {
       event.preventDefault();
@@ -98,7 +108,10 @@ export function routes(apply, cover, signal) {
   },{ passive:false, signal });
   signal.addEventListener('abort',() => { transaction?.abort(); cancelAnimationFrame(placement); },{ once:true });
   let touch;
-  window.addEventListener('touchstart',e => { touch = scrollY <= 0 || atEnd() ? e.touches[0].clientY : null; },{ passive:true, signal });
+  window.addEventListener('touchstart',e => {
+    armUser();
+    touch = scrollY <= 0 || atEnd() ? e.touches[0].clientY : null;
+  },{ passive:true, signal });
   window.addEventListener('touchend',e => {
     if (touch!==null && e.changedTouches[0].clientY<touch-36) advance();
     if (canMove() && scrollY<=0 && touch != null && e.changedTouches[0].clientY-touch > 78) swap(prevProjectId(id),true);
@@ -111,7 +124,8 @@ export function routes(apply, cover, signal) {
       id = projectIdFromPath();
       const path = projectPath(id);
       const current = String(location.pathname || '/').replace(/\/+$/, '') || '/';
-      if (path && current !== path) history.replaceState({ project:id },'',path+location.search+location.hash);
+      if (path && current !== path && !path.includes('?')) history.replaceState({ project:id },'',path+location.search+location.hash);
+      else if (path && path.includes('?') && location.pathname + location.search !== path) history.replaceState({ project:id },'',path);
       commit(id,false);
     }
   };

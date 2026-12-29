@@ -97,7 +97,6 @@ async function start() {
   function showScene(project,settled) {
     if (displayed===project) return;
     displayed = project;
-    heading.definirMarca(project);
     scene?.select(project,settled);
   }
   function fill(project,continuous) {

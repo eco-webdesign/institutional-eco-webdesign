@@ -173,13 +173,14 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
   opacity:0; pointer-events:none;
 }
 .is-rock-scene .hero__words {
-  inset:auto 120px 15px; display:flex; gap:0; padding:0 0 25svh; font:500 15px/1.2 "Reddit Sans",sans-serif;
+  inset:auto 120px 15px; display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline;
+  gap:8px 22px; padding:0 0 25svh; font:500 15px/1.2 "Reddit Sans",sans-serif;
   color:rgb(255 255 255 / .3); letter-spacing:normal; text-transform:uppercase;
   border:0; translate:0 calc(-14px * (1 - var(--hero-fade)));
 }
 /* Os dados continuam na ficha e voltam ao pré-visualizar o próximo projeto. */
 [data-project="poytara"]:not(.eco-preview) .is-rock-scene .hero__words { display:none; }
-.is-rock-scene .hero__word { display:block; }
+.is-rock-scene .hero__word { display:block; max-width:100%; text-align:center; }
 .is-rock-scene .hero__word::before { display:none; }
 .is-rock-scene .hero__scroll {
   position:fixed; inset:auto auto 0 50%; transform:translateX(-50%); height:auto;
