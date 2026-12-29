@@ -83,7 +83,8 @@ export async function hero(host, step, availability, signal) {
   function select(project, settled = false) {
     shown = project;
     look = ctx.select(project.landscape);
-    shared.uPoytara.value = Number(project.id === 'poytara');
+    // Cena Mint Solo (planetas, galáxia e luz ciano) em todos os cases.
+    shared.uPoytara.value = 1;
     water.visible = project.landscape === 'lagoon';
     shared.uLuma.value = .3;
     sparks.enable(water.visible);

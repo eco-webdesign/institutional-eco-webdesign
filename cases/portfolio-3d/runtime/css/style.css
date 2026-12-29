@@ -58,6 +58,7 @@ html:has(dialog[open]), html.eco-changing { overflow: hidden; }
 .site-brand [data-client-logo] { height: 29px; max-width: 110px; object-fit: contain; filter: brightness(0) invert(1); }
 .site-brand__amp { font-size: 18px; opacity: .56; }
 .eco-actions { right: var(--edge); gap: clamp(18px,2.7vw,44px); font-size: 14px; }
+.eco-crawl { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .eco-next { display: flex; gap: 12px; align-items: center; }
 .eco-next b { font-size: 22px; font-weight: 400; color: var(--accent); }
 .eco-audio { display: flex; justify-content: center; align-items: center; gap: 3px; width: 36px; height: 38px; }

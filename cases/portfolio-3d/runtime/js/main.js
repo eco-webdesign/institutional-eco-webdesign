@@ -54,7 +54,9 @@ async function start() {
   actions.className = 'eco-actions';
   actions.innerHTML = '<button class="eco-audio" type="button"><i></i><i></i><i></i><i></i><i></i></button>'+
     '<button class="open-credits" type="button">Créditos</button>'+
-    '<button class="eco-next" type="button"><span></span><b aria-hidden="true">↗</b></button>';
+    '<button class="eco-next" type="button"><span></span><b aria-hidden="true">↗</b></button>'+
+    '<a class="eco-crawl eco-crawl-next" href="/vitrine-de-projetos/maria-brasileira">Próximo projeto</a>'+
+    '<a class="eco-crawl eco-crawl-prev" href="/vitrine-de-projetos/poytara">Projeto anterior</a>';
   document.body.append(actions);
   sound($('.eco-audio'),signal);
   credits($('.open-credits'));
@@ -84,7 +86,7 @@ async function start() {
     let timeout;
     try {
       scene = await Promise.race([boot,new Promise((_,reject) => {
-        timeout = setTimeout(() => reject(Error('Tempo de carga excedido')),24000);
+        timeout = setTimeout(() => reject(Error('Tempo de carga excedido')),90000);
       })]);
     } finally { clearTimeout(timeout); }
     // O orçamento reduzido do terreno não precisa desativar os efeitos de leitura.
@@ -117,6 +119,16 @@ async function start() {
     const other = PROJECTS[next || prevProjectId(project.id)];
     $('.eco-next span').textContent = other.clientAlt;
     $('.eco-next').setAttribute('aria-label','Ver projeto '+other.clientAlt);
+    const prev = prevProjectId(project.id);
+    const crawlNext = $('.eco-crawl-next'), crawlPrev = $('.eco-crawl-prev');
+    if (crawlNext) {
+      if (next) { crawlNext.hidden = false; crawlNext.href = PROJECTS[next].path; crawlNext.textContent = PROJECTS[next].clientAlt; }
+      else { crawlNext.hidden = true; crawlNext.removeAttribute('href'); }
+    }
+    if (crawlPrev) {
+      if (prev) { crawlPrev.hidden = false; crawlPrev.href = PROJECTS[prev].path; crawlPrev.textContent = PROJECTS[prev].clientAlt; }
+      else { crawlPrev.hidden = true; crawlPrev.removeAttribute('href'); }
+    }
     $('.eco-switch small').textContent = next ? 'Próximo projeto' : 'Projeto anterior';
     $('.eco-switch strong').textContent = other.clientAlt;
     $('.eco-switch').onclick = $('.eco-next').onclick = () => navigation.swap(other.id);

@@ -6,7 +6,7 @@ export function routes(apply, cover, signal) {
   const html = document.documentElement;
   history.scrollRestoration = 'manual';
   let id = projectIdFromPath(), transaction, active = false, readyAt = 0;
-  let holdUntilLeaveEnd = false, userArmed = true;
+  let holdUntilLeaveEnd = false, userArmed = true, settleUntil = 0;
   const modal = () => !!document.querySelector('dialog[open]');
   const canMove = () => active && !transaction && !modal() && performance.now() > readyAt;
   function landing(end) {
@@ -25,10 +25,15 @@ export function routes(apply, cover, signal) {
     const position = () => goTo(landing(end),true);
     position();
     // Recalcular após trocar o conteúdo e o comprimento da galeria.
-    placement = requestAnimationFrame(position);
+    placement = requestAnimationFrame(() => {
+      position();
+      placement = requestAnimationFrame(position);
+    });
+    setTimeout(position, 120);
     document.querySelector(end ? '[data-case]' : '.hero')?.focus({ preventScroll:true });
     announce('projeto',PROJECTS[id]);
-    readyAt = performance.now()+650;
+    readyAt = performance.now()+1400;
+    settleUntil = performance.now()+1400;
     holdUntilLeaveEnd = lockAdvance;
     userArmed = !lockAdvance;
   }
@@ -75,6 +80,7 @@ export function routes(apply, cover, signal) {
   }
   function armUser() { userArmed = true; }
   function advance() {
+    if (performance.now() < settleUntil) return;
     if (holdUntilLeaveEnd && atEnd()) return;
     if (!userArmed) return;
     if (canMove() && atEnd()) swap(nextProjectId(id),false,html.classList.contains('eco-preview'));
@@ -82,7 +88,7 @@ export function routes(apply, cover, signal) {
   window.addEventListener('resize',resize,{passive:true,signal});
   window.addEventListener('scroll',() => {
     if (innerWidth!==width || innerHeight!==height) return resize();
-    if (!atEnd()) holdUntilLeaveEnd = false;
+    if (scrollY < html.scrollHeight - innerHeight - 80) holdUntilLeaveEnd = false;
     const down = scrollY>lastY;
     lastY = scrollY;
     if (down && userArmed && performance.now()-resizedAt>180) advance();
@@ -95,7 +101,7 @@ export function routes(apply, cover, signal) {
   window.addEventListener('wheel',event => {
     if (event.ctrlKey || modal()) return;
     armUser();
-    if (transaction) { event.preventDefault(); return; }
+    if (transaction || performance.now() < settleUntil) { event.preventDefault(); return; }
     if (event.deltaY>0 && atEnd() && nextProjectId(id)) {
       event.preventDefault();
       advance();
@@ -103,7 +109,7 @@ export function routes(apply, cover, signal) {
     }
     if (canMove() && scrollY<=0 && event.deltaY < -2 && prevProjectId(id)) {
       event.preventDefault();
-      swap(prevProjectId(id),true);
+      swap(prevProjectId(id),false);
     }
   },{ passive:false, signal });
   signal.addEventListener('abort',() => { transaction?.abort(); cancelAnimationFrame(placement); },{ once:true });
@@ -114,7 +120,7 @@ export function routes(apply, cover, signal) {
   },{ passive:true, signal });
   window.addEventListener('touchend',e => {
     if (touch!==null && e.changedTouches[0].clientY<touch-36) advance();
-    if (canMove() && scrollY<=0 && touch != null && e.changedTouches[0].clientY-touch > 78) swap(prevProjectId(id),true);
+    if (canMove() && scrollY<=0 && touch != null && e.changedTouches[0].clientY-touch > 78) swap(prevProjectId(id),false);
     touch = null;
   },{ passive:true, signal });
   return {
