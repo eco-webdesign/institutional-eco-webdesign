@@ -25,7 +25,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; }
 button:disabled { cursor: default; opacity: .36; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 button:hover:not(:disabled), a:hover { color: var(--accent); }
-html:has(dialog[open]), html.eco-changing { overflow: hidden; }
+html:has(dialog[open]), html.eco-changing, html.eco-route-lock { overflow: hidden; }
 .hero-canvas, .smoke-cover, .preloader { position: fixed; inset: 0; width: 100%; height: 100%; }
 .hero-canvas { z-index: 0; overflow: hidden; background: var(--ink); pointer-events: none; }
 .eco-reading .hero-canvas { visibility: hidden; }

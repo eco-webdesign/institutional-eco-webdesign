@@ -171,9 +171,9 @@ async function start() {
       state.progress = Math.max(state.progress,Math.min(coverAmount*1.45,1));
     }
     try {
-      // Na saída, o próximo cenário surge sob a cortina. Só o fim do
-      // percurso substitui a página, permitindo inverter o gesto no meio.
-      showScene(state.preview ? PROJECTS[tail.dataset.next] : current,true);
+      // Mídia, identidade e URL só mudam juntas na troca. A cortina
+      // cobre o case atual; o próximo cenário entra no commit.
+      showScene(current,true);
       scene?.draw(state,time,now);
       content.draw(time.delta,moving);
     } catch (error) {

@@ -1,6 +1,6 @@
 import { reduced } from '../lib/reduced-motion.js';
 
-let stopWheel;
+let stopWheel, held = false;
 function setY(y) {
   window.scrollTo({top:y,left:0,behavior:'instant'});
 }
@@ -8,6 +8,15 @@ function setY(y) {
 export function goTo(y, immediate = false) {
   stopWheel?.();
   window.scrollTo({ top:y, left:0, behavior: immediate || reduced() ? 'instant' : 'smooth' });
+}
+
+export function holdScroll(on) {
+  held = !!on;
+  if (held) stopWheel?.();
+}
+
+export function scrollHeld() {
+  return held;
 }
 
 export function jumpTo(section) {
@@ -24,7 +33,7 @@ export function easeWheel(enabled,signal) {
     handle = last = null;
   }
   function step(now) {
-    if (Math.abs(scrollY-y)>1 || !enabled() || document.querySelector('dialog[open]')) return stop();
+    if (held || Math.abs(scrollY-y)>1 || !enabled() || document.querySelector('dialog[open]')) return stop();
     const dt = last==null ? 16.67 : Math.max(0,now-last);
     last = now;
     const next = y + (target-y)*(1-Math.pow(.9,dt*.06));
@@ -39,9 +48,12 @@ export function easeWheel(enabled,signal) {
   stopWheel = stop;
   signal.addEventListener('abort',()=>{ stop(); stopWheel = null; },{once:true});
   window.addEventListener('wheel',e => {
-    if (e.ctrlKey || e.defaultPrevented || !e.cancelable || reduced() || !enabled() ||
-        document.querySelector('dialog[open],.eco-changing') ||
-        Math.abs(e.deltaX)>Math.abs(e.deltaY)) return stop();
+    if (held || e.ctrlKey || e.defaultPrevented || !e.cancelable || reduced() || !enabled() ||
+        document.querySelector('dialog[open],.eco-changing,.eco-route-lock') ||
+        Math.abs(e.deltaX)>Math.abs(e.deltaY)) {
+      if (held) e.preventDefault();
+      return stop();
+    }
     e.preventDefault();
     if (!handle) target = y = scrollY;
     const unit = [1,16,innerHeight][e.deltaMode] || 1;
