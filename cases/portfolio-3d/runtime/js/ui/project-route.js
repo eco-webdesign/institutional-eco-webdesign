@@ -139,7 +139,7 @@ export function routes(apply, cover, signal) {
   window.addEventListener('wheel', event => {
     if (event.ctrlKey || modal()) return;
     lastInput = performance.now();
-    if (transaction && !swapped && pendingDir > 0 && event.deltaY < -2) {
+    if (transaction && !swapped && ((pendingDir > 0 && event.deltaY < -2) || (pendingDir < 0 && event.deltaY > 2))) {
       event.preventDefault();
       transaction.abort();
       return;
@@ -169,9 +169,10 @@ export function routes(apply, cover, signal) {
     clearTimeout(unlockTimer);
     holdScroll(false);
   }, { once: true });
-  let touch;
+  let touch, invertTouch;
   window.addEventListener('touchstart', e => {
     lastInput = performance.now();
+    invertTouch = e.touches[0].clientY;
     if (html.classList.contains('eco-route-lock') || transaction) {
       touch = null;
       return;
@@ -180,6 +181,13 @@ export function routes(apply, cover, signal) {
   }, { passive: true, signal });
   window.addEventListener('touchend', e => {
     lastInput = performance.now();
+    const dy = invertTouch == null ? 0 : e.changedTouches[0].clientY - invertTouch;
+    invertTouch = null;
+    if (transaction && !swapped && ((pendingDir > 0 && dy > 36) || (pendingDir < 0 && dy < -36))) {
+      transaction.abort();
+      touch = null;
+      return;
+    }
     if (html.classList.contains('eco-route-lock') || transaction || touch == null) {
       touch = null;
       return;
