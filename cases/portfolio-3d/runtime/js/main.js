@@ -12,6 +12,7 @@ import { caseSection } from './ui/case-section.js';
 import { smokeCover } from './ui/smoke-cover.js';
 import { routes } from './ui/project-route.js';
 import { indicator } from './ui/scroll-indicator.js';
+import { journeyProgress } from './ui/journey-progress.js';
 import { scrollState } from './ui/scroll.js';
 import { imageLayer } from './ui/webgl-layer.js';
 import { sound } from './ui/sound.js';
@@ -73,6 +74,7 @@ async function start() {
   watchMotion(syncPause,signal);
   page.append(pause);
   const measure = scrollState(root,tail,heading.definirFade,indicator($('.hero__scroll'),root),signal);
+  const syncProgress = journeyProgress();
   const availability = available => html.classList.toggle('eco-static',!available);
   let scene, layer, content, current;
   function fallback(error) {
@@ -166,6 +168,7 @@ async function start() {
     const moving = motion();
     const time = tick(now,!moving);
     const state = measure(content.specState(innerHeight,moving),moving,time.delta);
+    syncProgress();
     if (coverAmount>0) {
       state.cover = Math.max(coverAmount,state.cover);
       state.progress = Math.max(state.progress,Math.min(coverAmount*1.45,1));

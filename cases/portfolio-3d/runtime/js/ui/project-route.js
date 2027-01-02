@@ -32,10 +32,17 @@ export function routes(apply, cover, signal) {
   }
   function armUnlock() {
     clearTimeout(unlockTimer);
-    const wait = Math.max(80, settleUntil - performance.now(), 800 - (performance.now() - lastInput));
+    const now = performance.now();
+    // A trava absorve a inércia, mas não pode ficar presa se o toque continuar.
+    const hard = settleUntil + 240;
+    const quietAt = lastInput + 800;
+    const target = Math.min(hard, Math.max(settleUntil, quietAt));
+    const wait = Math.max(40, target - now);
     unlockTimer = setTimeout(() => {
       if (transaction) return armUnlock();
-      if (performance.now() < settleUntil || performance.now() - lastInput < 800) return armUnlock();
+      const t = performance.now();
+      if (t < settleUntil) return armUnlock();
+      if (t < settleUntil + 240 && t - lastInput < 800) return armUnlock();
       if (swapped) pinHero();
       holdScroll(false);
       html.classList.remove('eco-route-lock');
@@ -159,8 +166,14 @@ export function routes(apply, cover, signal) {
     }
   }, { passive: false, capture: true, signal });
   window.addEventListener('touchmove', event => {
-    if (!html.classList.contains('eco-route-lock') && !transaction) return;
     lastInput = performance.now();
+    if (transaction && !swapped && invertTouch != null) {
+      const dy = event.touches[0].clientY - invertTouch;
+      if ((pendingDir > 0 && dy > 36) || (pendingDir < 0 && dy < -36)) {
+        transaction.abort();
+      }
+    }
+    if (!html.classList.contains('eco-route-lock') && !transaction) return;
     if (event.cancelable) event.preventDefault();
   }, { passive: false, signal });
   signal.addEventListener('abort', () => {

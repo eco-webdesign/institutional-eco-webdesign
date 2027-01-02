@@ -67,7 +67,7 @@ dialog.lightbox { inset:0; border:none; width:100%; height:100%; max-width:none;
 .lightbox p { position:absolute; bottom:5vh; left:6vw; transform:translateY(50%); margin:0; display:flex; gap:24px; color:#fff9; font-size:14px; }
 .lightbox p span:first-child { color:#b1dada; font-variant-numeric:tabular-nums; }
 
-.specs-scroller { height:257svh; margin-top:8svh; pointer-events:none; }
+.specs-scroller { height:128svh; margin-top:4svh; pointer-events:none; }
 .specs-panels { pointer-events:auto; }
 .specs-stage { padding:8svh var(--margin) 10svh; justify-content:flex-start; }
 .specs-panels { padding:clamp(12px,1.45vw,26px); width:34vw; height:100%; background:rgba(2,13,18,.4); border-radius:8px; }

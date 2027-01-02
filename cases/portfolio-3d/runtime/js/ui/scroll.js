@@ -28,9 +28,10 @@ export function scrollState(root, tail, fade, indicator, signal) {
     const track = tail.getBoundingClientRect();
     const ahead = !!tail.dataset.next;
     const reveal = clamp((vh-track.top)/Math.max(track.height,1));
-    const preview = ahead && reveal>0 && motion;
+    const specExit = specs.specs ? clamp(1-specs.specFade) : 0;
+    const preview = ahead && motion && (reveal>0 || specExit>.04);
     const returning = smooth(vh-track.top,.12*vh,.98*vh);
-    const back = ahead && motion ? smooth(reveal,.14,1) : returning;
+    const back = ahead && motion ? Math.max(smooth(reveal,.08,1), specExit) : returning;
     wasPreview = preview;
     document.documentElement.classList.toggle('eco-preview',preview);
     const heroOpacity = rock ? smooth(seconds,1.3,2.05)*(1-clamp(scrollY/140)) : 1-smooth(approach,0,.33);
@@ -40,7 +41,7 @@ export function scrollState(root, tail, fade, indicator, signal) {
     indicator(rock ? scrollY/440 : approach,seconds,poytara);
     const curtain = rock ? clamp((dissolve-.21)/.29) : smooth(approach,.54,1);
     const studio = specs.specs && specs.specFade > 0;
-    const cover = preview ? 1-back : studio ? 1-specs.specFade : (curtain>.999 ? 1 : curtain)*(1-back);
+    const cover = preview ? Math.max(1-back, studio ? 1-specs.specFade : 0) : studio ? 1-specs.specFade : (curtain>.999 ? 1 : curtain)*(1-back);
     const visible = rock || cover < .999 || rect.top >= .52*vh;
     document.documentElement.classList.toggle('eco-reading',!visible);
     root.style.setProperty('--case-opacity',String(1-Math.max(specs.specFade,back)));

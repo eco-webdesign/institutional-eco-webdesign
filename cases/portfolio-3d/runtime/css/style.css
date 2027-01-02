@@ -100,7 +100,7 @@ html:has(dialog[open]), html.eco-changing, html.eco-route-lock { overflow: hidde
 .eco-credits h2 { margin-top: 0; font-size: 34px; letter-spacing: -.04em; }
 .eco-credits button { color: var(--accent); padding: 8px 0; }
 dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
-.project-return { position: relative; height: 115svh; display: flex; align-items: center; padding: 0 var(--edge); }
+.project-return { position: relative; height: 58svh; display: flex; align-items: center; padding: 0 var(--edge); }
 .eco-switch { text-align: left; max-width: 40%; font-size: clamp(38px,6vw,104px); letter-spacing: -.055em; line-height: .99; opacity: var(--return-opacity,0); }
 .eco-switch small { display: block; }
 .eco-switch strong { font-weight: 450; }
@@ -301,7 +301,7 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
 /* A seção em fluxo reserva o percurso. A marca e o indicador continuam
    na janela enquanto a cena seguinte aparece atrás da ficha. */
 .is-rock-scene { overflow-anchor:none; }
-.is-rock-scene .project-return:not([data-next=""]) { height:150svh; }
+.is-rock-scene .project-return:not([data-next=""]) { height:62svh; }
 .is-rock-scene:has(.project-return[data-next]:not([data-next=""])) > .credits {
   position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); padding:0; bottom:0;
 }
@@ -319,5 +319,19 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
   opacity:var(--route-visibility,1);
 }
 @media(prefers-reduced-motion:reduce) {
-  .is-rock-scene .project-return { height:72svh; }
+  .is-rock-scene .project-return { height:64svh; }
 }
+.eco-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 70;
+  pointer-events: none; background: rgb(196 239 251 / .18);
+}
+.eco-progress__fill {
+  display: block; height: 100%; width: 100%;
+  transform: scaleX(var(--eco-progress, 0)); transform-origin: left center;
+  background: var(--accent);
+}
+.eco-progress.is-done .eco-progress__fill { background: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  .eco-progress__fill { transition: transform .12s linear; }
+}
+.eco-progress--static .eco-progress__fill { transition: none; }

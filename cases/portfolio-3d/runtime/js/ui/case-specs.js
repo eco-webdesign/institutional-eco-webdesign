@@ -33,7 +33,8 @@ export function specsSection(root) {
     const specProgress = clamp(-rect.top/Math.max(1,rect.height-vh));
     const arrival = motion ? clamp((.46-top)/.706) : 1;
     const opening = cubicInOut(.32+.68*arrival);
-    const exit = motion ? smooth(specProgress,.49,.84) : 0;
+    // A ficha permanece legível e só sai quando a névoa do próximo case sobe.
+    const exit = motion ? smooth(specProgress,.68,.96) : 0;
     const specFade = 1-exit;
     panel.style.opacity = String(out(arrival*2.4)*(1-smooth(exit,0,.5)));
     pieces.forEach((piece,i) => {
