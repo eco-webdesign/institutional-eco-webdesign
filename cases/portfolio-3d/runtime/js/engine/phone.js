@@ -1,5 +1,5 @@
 import { Group, MeshBasicMaterial } from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadGltf } from './gltf.js';
 import { assetUrl } from '../lib/asset-url.js';
 import { loadTexture, videoTexture } from '../gl/texture.js';
 import { lensShift } from './math/projection.js';
@@ -51,7 +51,7 @@ function fitPoster(poster) {
 
 export async function loadPhone(ctx, signal) {
   const directory = 'assets/webgl/phone/';
-  const { scene:model } = await new GLTFLoader().loadAsync(assetUrl(directory+'editable-screen-handset.glb'));
+  const { scene:model } = await loadGltf(assetUrl(directory+'editable-screen-handset.glb'));
   if (signal.aborted) { release(model); return; }
   let screen;
   model.traverse(part => {

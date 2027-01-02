@@ -10,6 +10,7 @@ import { reduced, watchMotion } from './lib/reduced-motion.js';
 import { report } from './lib/log.js';
 import { caseSection } from './ui/case-section.js';
 import { smokeCover } from './ui/smoke-cover.js';
+import { caseAhead } from './ui/case-ahead.js';
 import { routes } from './ui/project-route.js';
 import { indicator } from './ui/scroll-indicator.js';
 import { journeyProgress } from './ui/journey-progress.js';
@@ -73,7 +74,12 @@ async function start() {
   pause.onclick = () => { html.classList.toggle('eco-paused'); syncPause(); };
   watchMotion(syncPause,signal);
   page.append(pause);
-  const measure = scrollState(root,tail,heading.definirFade,indicator($('.hero__scroll'),root),signal);
+  const ahead = caseAhead();
+  const live = document.createElement('p');
+  live.className = 'eco-live';
+  live.setAttribute('aria-live', 'polite');
+  document.body.append(live);
+  const measure = scrollState(root,tail,heading.definirFade,indicator($('.hero__scroll'),root),signal,ahead);
   const syncProgress = journeyProgress();
   const availability = available => html.classList.toggle('eco-static',!available);
   let scene, layer, content, current;
@@ -110,7 +116,16 @@ async function start() {
     content?.dispose();
     heading.aplicarProjeto(project);
     revealBrand(brand,!continuous && project.id !== 'poytara' && motion());
-    title.textContent = project.clientAlt;
+    title.replaceChildren();
+    const mask = document.createElement('span');
+    mask.className = 'eco-mask';
+    const ink = document.createElement('span');
+    ink.textContent = project.clientAlt;
+    mask.append(ink);
+    title.append(mask);
+    title.classList.remove('is-in');
+    requestAnimationFrame(() => title.classList.add('is-in'));
+    live.textContent = project.clientAlt;
     html.toggleAttribute('data-logo-plain', Boolean(project.logoPlain));
     html.toggleAttribute('data-title-compact', Boolean(project.titleCompact));
     const n = String(projectIndex(project.id) + 1).padStart(2, '0');
@@ -145,6 +160,27 @@ async function start() {
   const fallbackCover = smokeCover($('[data-smoke-cover]'));
   let coverAmount = 0;
   function coverScene(hide,task) {
+    // A prévia já cobre a tela. A troca não apaga o fundo.
+    if (ahead.amount > 0.2) {
+      if (!hide) {
+        if (!html.classList.contains('eco-arriving')) return Promise.resolve(true);
+        const start = Math.max(ahead.amount, 1);
+        const reverse = ahead.dir < 0;
+        return tween(reduced() ? 0 : 400, t => {
+          const value = (1-t) * start;
+          if (reverse) ahead.setBack(value);
+          else ahead.set(value);
+        }, task).then(ok => {
+          html.classList.remove('eco-arriving');
+          if (ok) ahead.prepare(html.dataset.project);
+          else if (reverse) ahead.setBack(start);
+          else ahead.set(start);
+          return ok;
+        });
+      }
+      html.classList.add('eco-arriving');
+      return Promise.resolve(!task.aborted);
+    }
     if (!scene || !motion()) return fallbackCover(hide,task);
     const release = () => {
       coverAmount = 0;
@@ -160,7 +196,7 @@ async function start() {
       return ok;
     });
   }
-  const navigation = routes(fill,coverScene,signal);
+  const navigation = routes(fill,coverScene,signal,ahead);
   navigation.start();
   const tick = clock();
   let started = false;
@@ -169,6 +205,7 @@ async function start() {
     const time = tick(now,!moving);
     const state = measure(content.specState(innerHeight,moving),moving,time.delta);
     syncProgress();
+    if (ahead.forward >= 0.96 || (reduced() && ahead.forward >= 0.5)) navigation.advance();
     if (coverAmount>0) {
       state.cover = Math.max(coverAmount,state.cover);
       state.progress = Math.max(state.progress,Math.min(coverAmount*1.45,1));

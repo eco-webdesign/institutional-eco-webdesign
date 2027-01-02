@@ -1,12 +1,14 @@
 import { PROJECTS, projectIdFromPath, nextProjectId, prevProjectId, projectPath } from '../projects.js';
 import { goTo, holdScroll } from './smooth-scroll.js';
 import { announce } from '../engine/scene-events.js';
+import { reduced } from '../lib/reduced-motion.js';
 
-export function routes(apply, cover, signal) {
+export function routes(apply, cover, signal, layer) {
   const html = document.documentElement;
   history.scrollRestoration = 'manual';
   let id = projectIdFromPath(), transaction, active = false, readyAt = 0;
   let settleUntil = 0, swapped = false, lastInput = 0, unlockTimer, savedY = 0, pendingDir = 0;
+  let commitTimer, reverseHold = 0;
   const modal = () => !!document.querySelector('dialog[open]');
   const canMove = () => active && !transaction && !modal() && performance.now() > readyAt;
   let placement;
@@ -33,7 +35,6 @@ export function routes(apply, cover, signal) {
   function armUnlock() {
     clearTimeout(unlockTimer);
     const now = performance.now();
-    // A trava absorve a inércia, mas não pode ficar presa se o toque continuar.
     const hard = settleUntil + 240;
     const quietAt = lastInput + 800;
     const target = Math.min(hard, Math.max(settleUntil, quietAt));
@@ -57,9 +58,25 @@ export function routes(apply, cover, signal) {
     readyAt = performance.now() + 1800;
     settleUntil = performance.now() + 1800;
     lastY = 0;
+    reverseHold = 0;
+    html.classList.remove('eco-ahead-back');
+  }
+  function cancelCommit() {
+    clearTimeout(commitTimer);
+    commitTimer = null;
+  }
+  function scheduleCommit(next) {
+    if (!next || commitTimer || transaction) return;
+    const wait = reduced() ? 0 : 280;
+    commitTimer = setTimeout(() => {
+      commitTimer = null;
+      if (layer && layer.dir > 0 && layer.forward < 0.96) return;
+      swap(next);
+    }, wait);
   }
   async function swap(next) {
     if (!next || next === id || !active || transaction || modal()) return;
+    cancelCommit();
     const task = new AbortController();
     transaction = task;
     swapped = false;
@@ -96,20 +113,20 @@ export function routes(apply, cover, signal) {
     transaction?.abort();
     transaction = null;
     pendingDir = 0;
+    cancelCommit();
     lockTravel();
     releaseCover();
     const next = projectIdFromPath();
     if (active) {
       swapped = true;
       commit(next, false);
+      layer?.prepare(next);
     } else id = next;
     html.classList.remove('eco-changing');
     armUnlock();
   }
   window.addEventListener('popstate', historyChanged, { signal });
   window.addEventListener('pageshow', e => { if (e.persisted && projectIdFromPath() !== id) historyChanged(); }, { signal });
-  // Uma janela menor também pode encostar o scroll no rodapé. Só
-  // avançar por deslocamento para baixo com dimensões estabilizadas.
   let lastY = scrollY, width = innerWidth, height = innerHeight, resizedAt = -Infinity;
   const atEnd = () => scrollY > 0 && scrollY + innerHeight >= html.scrollHeight - 3;
   function resize() {
@@ -121,7 +138,30 @@ export function routes(apply, cover, signal) {
   function advance() {
     if (performance.now() < settleUntil) return;
     if (html.classList.contains('eco-route-lock')) return;
-    if (canMove() && atEnd()) swap(nextProjectId(id));
+    if (!canMove() || !atEnd()) return;
+    const next = nextProjectId(id);
+    if (!next) return;
+    if (reduced() || (layer && layer.forward >= 0.96)) scheduleCommit(next);
+  }
+  function beginReverse() {
+    const prev = prevProjectId(id);
+    if (!prev || !canMove() || scrollY > 0) return false;
+    html.classList.add('eco-ahead-back');
+    layer?.showBack(id);
+    reverseHold = Math.min(1, reverseHold + (reduced() ? 1 : 0.22));
+    layer?.setBack(reverseHold);
+    if (reverseHold >= 0.98) swap(prev);
+    return true;
+  }
+  function retreatReverse() {
+    if (!html.classList.contains('eco-ahead-back')) return;
+    reverseHold = Math.max(0, reverseHold - 0.34);
+    layer?.setBack(reverseHold);
+    if (reverseHold <= 0.02) {
+      reverseHold = 0;
+      html.classList.remove('eco-ahead-back');
+      layer?.prepare(id);
+    }
   }
   window.addEventListener('resize', resize, { passive: true, signal });
   window.addEventListener('scroll', () => {
@@ -132,6 +172,7 @@ export function routes(apply, cover, signal) {
     if (innerWidth !== width || innerHeight !== height) return resize();
     const down = scrollY > lastY;
     lastY = scrollY;
+    if (layer && layer.dir > 0 && layer.forward < 0.9) cancelCommit();
     if (down && performance.now() - resizedAt > 180) advance();
   }, { passive: true, signal });
   window.addEventListener('keydown', event => {
@@ -142,6 +183,7 @@ export function routes(apply, cover, signal) {
       return;
     }
     if (['End', 'ArrowDown', 'PageDown'].includes(event.key)) advance();
+    if (['Home', 'ArrowUp', 'PageUp'].includes(event.key) && scrollY <= 0) beginReverse();
   }, { signal });
   window.addEventListener('wheel', event => {
     if (event.ctrlKey || modal()) return;
@@ -155,14 +197,24 @@ export function routes(apply, cover, signal) {
       event.preventDefault();
       return;
     }
+    if (event.deltaY < -2 && html.classList.contains('eco-preview') && layer?.dir > 0) cancelCommit();
     if (event.deltaY > 0 && atEnd() && nextProjectId(id)) {
       event.preventDefault();
+      if (layer && layer.forward < 0.96 && !reduced()) {
+        goTo(html.scrollHeight, false);
+        return;
+      }
       advance();
       return;
     }
     if (canMove() && scrollY <= 0 && event.deltaY < -2 && prevProjectId(id)) {
       event.preventDefault();
-      swap(prevProjectId(id));
+      beginReverse();
+      return;
+    }
+    if (event.deltaY > 2 && html.classList.contains('eco-ahead-back')) {
+      event.preventDefault();
+      retreatReverse();
     }
   }, { passive: false, capture: true, signal });
   window.addEventListener('touchmove', event => {
@@ -178,6 +230,7 @@ export function routes(apply, cover, signal) {
   }, { passive: false, signal });
   signal.addEventListener('abort', () => {
     transaction?.abort();
+    cancelCommit();
     cancelAnimationFrame(placement);
     clearTimeout(unlockTimer);
     holdScroll(false);
@@ -206,11 +259,13 @@ export function routes(apply, cover, signal) {
       return;
     }
     if (touch !== null && e.changedTouches[0].clientY < touch - 36) advance();
-    if (canMove() && scrollY <= 0 && touch != null && e.changedTouches[0].clientY - touch > 78) swap(prevProjectId(id));
+    if (canMove() && scrollY <= 0 && touch != null && e.changedTouches[0].clientY - touch > 78) beginReverse();
+    if (html.classList.contains('eco-ahead-back') && dy < -36) retreatReverse();
     touch = null;
   }, { passive: true, signal });
   return {
     swap,
+    advance,
     start() {
       active = true;
       id = projectIdFromPath();
@@ -220,6 +275,7 @@ export function routes(apply, cover, signal) {
       else if (path && path.includes('?') && location.pathname + location.search !== path) history.replaceState({ project: id }, '', path);
       swapped = false;
       commit(id, false);
+      layer?.prepare(id);
       holdScroll(false);
       html.classList.remove('eco-route-lock', 'eco-changing');
     }

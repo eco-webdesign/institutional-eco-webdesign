@@ -44,7 +44,7 @@ Para abrir pela raiz, use os dois estilos `css/style.css` e `css/case.css`, o me
 - `/?lite` reduz pixels, grade e partículas e desliga o bloom e a camada WebGL de imagens.
 - `/?stats` exibe as métricas de renderização. `/?gyro` oferece inclinação em dispositivos compatíveis mediante ação do visitante.
 - O navegador sem WebGL2 recebe imagem do case e navegação em HTML. A preferência de movimento reduzido interrompe a animação contínua.
-- A ordem dos cases é Poytara, Maria Brasileira, Duckbill, American Cookies e Newline. O fim de um case abre o seguinte. Newline é o último. A roda para cima no início de um case volta à ficha do anterior.
+- A ordem dos cases é Poytara, Maria Brasileira, Duckbill, American Cookies e Newline. No fim de um case, a prévia do seguinte sobe com imagem e título; o scroll contínuo troca para o título grande do próximo, com fundo contínuo e URL nova. Newline é o último. A roda para cima no início de um case mostra a prévia do anterior e depois volta.
 
 ## Carga pelas páginas do Interago
 

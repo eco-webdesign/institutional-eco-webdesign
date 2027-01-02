@@ -1,9 +1,9 @@
 import { Float32BufferAttribute, Vector3 } from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadGltf } from '../gltf.js';
 import { assetUrl } from '../../lib/asset-url.js';
 
 export async function loadNotebook() {
-  const { scene:model } = await new GLTFLoader().loadAsync(assetUrl('assets/webgl/notebook/macbook-timblewee.glb'));
+  const { scene:model } = await loadGltf(assetUrl('assets/webgl/notebook/macbook-timblewee.glb'));
   const base = model.getObjectByName('base'), lid = model.getObjectByName('lid');
   const screen = model.getObjectByName('screen');
   if (!base || !lid || !screen?.isMesh) throw Error('GLB sem base, tampa ou tela');

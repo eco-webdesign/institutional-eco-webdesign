@@ -76,6 +76,19 @@ html:has(dialog[open]), html.eco-changing, html.eco-route-lock { overflow: hidde
 }
 .eco-kicker::before { content: ""; display: inline-block; vertical-align: middle; height: 1px; width: 38px; margin-right: 16px; background: currentColor; }
 .eco-title { margin: 0; font-size: min(9.6vw,18vh); font-weight: 450; letter-spacing: -.059em; line-height: .98; }
+.eco-title .eco-mask, .eco-ahead__title .eco-mask { display: block; overflow: hidden; }
+.eco-title .eco-mask > span, .eco-ahead__title .eco-mask > span {
+  display: block; transform: translateY(110%);
+}
+.eco-title.is-in .eco-mask > span, .eco-ahead__title.is-in .eco-mask > span { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .eco-title .eco-mask > span, .eco-ahead__title .eco-mask > span {
+    transition: transform .4s cubic-bezier(.25,.74,.22,.99);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eco-title .eco-mask > span, .eco-ahead__title .eco-mask > span { transform: none; }
+}
 .eco-title::after { margin-left: .035em; content: "."; color: var(--accent); }
 [data-project="maria-brasileira"] .eco-title,
 [data-title-compact] .eco-title { width: 39vw; font-size: min(8.3vw,15vh); line-height: .93; }
@@ -100,7 +113,7 @@ html:has(dialog[open]), html.eco-changing, html.eco-route-lock { overflow: hidde
 .eco-credits h2 { margin-top: 0; font-size: 34px; letter-spacing: -.04em; }
 .eco-credits button { color: var(--accent); padding: 8px 0; }
 dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
-.project-return { position: relative; height: 58svh; display: flex; align-items: center; padding: 0 var(--edge); }
+.project-return { position: relative; height: 100svh; display: flex; align-items: center; padding: 0 var(--edge); }
 .eco-switch { text-align: left; max-width: 40%; font-size: clamp(38px,6vw,104px); letter-spacing: -.055em; line-height: .99; opacity: var(--return-opacity,0); }
 .eco-switch small { display: block; }
 .eco-switch strong { font-weight: 450; }
@@ -301,7 +314,7 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
 /* A seção em fluxo reserva o percurso. A marca e o indicador continuam
    na janela enquanto a cena seguinte aparece atrás da ficha. */
 .is-rock-scene { overflow-anchor:none; }
-.is-rock-scene .project-return:not([data-next=""]) { height:62svh; }
+.is-rock-scene .project-return:not([data-next=""]) { height:100svh; }
 .is-rock-scene:has(.project-return[data-next]:not([data-next=""])) > .credits {
   position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); padding:0; bottom:0;
 }
@@ -319,7 +332,38 @@ dialog::backdrop { background: #010711db; backdrop-filter: blur(12px); }
   opacity:var(--route-visibility,1);
 }
 @media(prefers-reduced-motion:reduce) {
-  .is-rock-scene .project-return { height:64svh; }
+  .is-rock-scene .project-return { height:100svh; }
+}
+.eco-live {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.eco-ahead {
+  position: fixed; inset: 0; z-index: 8; pointer-events: none;
+  opacity: var(--ahead, 0); visibility: hidden;
+}
+.eco-ahead.is-on { visibility: visible; }
+.eco-ahead.is-ready { pointer-events: auto; }
+.eco-ahead__bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(calc(1.08 - .08 * var(--ahead, 0)));
+}
+.eco-ahead__copy {
+  position: absolute; left: var(--edge); bottom: 14vh; max-width: min(86vw, 920px);
+  color: var(--paper);
+}
+.eco-ahead__title {
+  margin: 0; font-size: min(7.2vw, 12vh); font-weight: 450; letter-spacing: -.05em; line-height: .98;
+}
+.eco-ahead__go {
+  position: absolute; left: var(--edge); bottom: 6vh; color: var(--paper);
+  text-underline-offset: 3px;
+}
+.eco-ahead--back .eco-ahead__copy { top: 18vh; bottom: auto; }
+.eco-preview .hero, .eco-preview .case, .eco-preview .project-return { opacity: calc(1 - var(--ahead, 0)); }
+.eco-changing .eco-ahead { opacity: 1; visibility: visible; }
+@media (max-width: 760px) {
+  .eco-ahead__title { font-size: min(12vw, 8vh); }
+  .eco-ahead__copy { bottom: 18vh; }
 }
 .eco-progress {
   position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 70;
